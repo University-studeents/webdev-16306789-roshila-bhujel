@@ -174,10 +174,6 @@ if (check) {
   });
 }
 })();
-function ready() {
-  return root && root.childElementCount > 0;
-}
-
 function whenReady(fn) {
   if (ready()) return fn();
   var obs = new MutationObserver(function () {
