@@ -174,34 +174,6 @@ if (check) {
   });
 }
 })();
-function randomizedCloud(image) {
-  var canvas = document.createElement("canvas"),
-      ctx = canvas.getContext("2d"),
-      width = canvas.width = randomRange(400, 700),
-      height = canvas.height = randomRange(200, 260),
-      w = image.width,
-      h = image.height,
-      halfw = w / 2,
-      halfh = h / 2,
-      i = Math.ceil(randomRange(20, 90)),
-      randScale,
-      maxScale = 2.5,
-      fullPi = Math.PI / 2;
-
-  while (i--) {
-    randScale = randomRange(0.4, maxScale);
-    ctx.globalAlpha = Math.random() - 0.2;
-    ctx.translate(randomRange(halfw, width - (w * maxScale * 1.3)), randomRange(halfh + halfh / 4, height - (h * maxScale)));
-    ctx.scale(randScale, randomRange(randScale - 0.3, randScale));
-    ctx.translate(halfw, halfh);
-    ctx.rotate(randomRange(0, fullPi));
-    ctx.drawImage(image, -halfw, -halfh);
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-  }
-
-  return canvas;
-}
-
 function wrapY(ctx, can) {
   var h = this.height || this.size * 2 || 0,
       span = can.height + h + 100,
