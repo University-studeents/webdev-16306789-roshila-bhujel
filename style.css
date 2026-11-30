@@ -35,6 +35,62 @@ body {
 .worlds-bg {
   display: none;
 }
+#cwh-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  padding: 0.75rem 1.25rem;
+  background: #fffcf5;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  width: 100%;
+}
+.cwh-logo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: #1a2e4a;
+}
+.cwh-icon {
+  width: 80px;
+  height: 60px;
+  flex-shrink: 0;
+}
+.cwh-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+.cwh-name {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 600;
+  color: #1a2e4a;
+  font-family: var(--body);
+}
+.cwh-name strong {
+  font-weight: 700;
+}
+.cwh-name em {
+  color: #2d7db3;
+  font-style: italic;
+}
+.cwh-tagline {
+  margin: 0;
+  font-style: italic;
+  color: #2d7db3;
+  font-size: 0.8rem;
+  font-family: var(--body);
+}
+.cwh-sub {
+  margin: 0;
+  font-size: 0.72rem;
+  color: #444;
+  letter-spacing: 0.03em;
+  font-family: var(--body);
+}
 h1,
 h2,
 h3,
