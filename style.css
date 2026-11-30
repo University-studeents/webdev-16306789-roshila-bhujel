@@ -3433,17 +3433,6 @@ html.still .svc-turn {
 }
 
 .bg-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: -1;
-  display: block;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-}
-
-.bg-canvas {
   transform-origin: center;
   transition: transform 1.8s cubic-bezier(0.22, 0.8, 0.25, 1);
 }
