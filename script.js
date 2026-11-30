@@ -174,59 +174,6 @@ if (check) {
   });
 }
 })();
-function bestCandidateSampler(width, height, numCandidates) {
-  var samples = [];
-
-  function findDistance(a, b) {
-    var dx = a[0] - b[0],
-        dy = a[1] - b[1];
-    return dx * dx + dy * dy;
-  }
-
-  function findClosest(c) {
-    var i = samples.length,
-        sample,
-        closest,
-        distance,
-        closestDistance;
-
-    while (i--) {
-      sample = samples[i];
-      distance = findDistance(sample, c);
-      if (!closestDistance || distance < closestDistance) {
-        closest = sample;
-        closestDistance = distance;
-      }
-    }
-    return closest;
-  }
-
-  return function getSample() {
-    var bestCandidate,
-        bestDistance = 0,
-        i = 0,
-        c, d;
-
-    c = [Math.random() * width, Math.random() * height];
-
-    if (samples.length < 1) {
-      bestCandidate = c;
-    } else {
-      for (; i < numCandidates; i++) {
-        c = [Math.random() * width, Math.random() * height];
-        d = findDistance(findClosest(c), c);
-        if (d > bestDistance) {
-          bestDistance = d;
-          bestCandidate = c;
-        }
-      }
-    }
-
-    samples.push(bestCandidate);
-    return bestCandidate;
-  };
-}
-
 function randomizedCloud(image) {
   var canvas = document.createElement("canvas"),
       ctx = canvas.getContext("2d"),
