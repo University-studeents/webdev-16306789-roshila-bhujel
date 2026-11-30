@@ -174,13 +174,6 @@ if (check) {
   });
 }
 })();
-(function () {
-"use strict";
-if (!window.Canvallax || !window.CanvasRenderingContext2D) return;
-
-var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var root = document.getElementById("root");
-
 function ready() {
   return root && root.childElementCount > 0;
 }
