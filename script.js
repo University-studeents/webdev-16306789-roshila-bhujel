@@ -174,16 +174,6 @@ if (check) {
   });
 }
 })();
-function whenReady(fn) {
-  if (ready()) return fn();
-  var obs = new MutationObserver(function () {
-    if (!ready()) return;
-    obs.disconnect();
-    fn();
-  });
-  obs.observe(document.body, { childList: true, subtree: true });
-}
-
 function randomRange(min, max) {
   return Math.random() * (max - min) + min;
 }
