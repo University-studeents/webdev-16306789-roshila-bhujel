@@ -94,9 +94,6 @@ h2:focus {
 .skip:focus {
   left: 1rem;
 }
-.worlds-canvas.ready {
-  opacity: 1;
-}
 .world-fallback {
   display: none;
   position: absolute;
