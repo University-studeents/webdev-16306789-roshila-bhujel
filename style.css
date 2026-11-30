@@ -3443,7 +3443,6 @@ html.welcome-open #root {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bg-canvas,
   #root {
     transition: opacity 0.4s ease;
   }
