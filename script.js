@@ -174,10 +174,6 @@ if (check) {
   });
 }
 })();
-function randomRange(min, max) {
-  return Math.random() * (max - min) + min;
-}
-
 function bestCandidateSampler(width, height, numCandidates) {
   var samples = [];
 
