@@ -3432,11 +3432,6 @@ html.still .svc-turn {
   }
 }
 
-.bg-canvas {
-  transform-origin: center;
-  transition: transform 1.8s cubic-bezier(0.22, 0.8, 0.25, 1);
-}
-
 html.welcome-open .bg-canvas {
   transform: scale(1.15);
 }
