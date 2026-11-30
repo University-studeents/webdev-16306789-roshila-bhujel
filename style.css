@@ -94,16 +94,6 @@ h2:focus {
 .skip:focus {
   left: 1rem;
 }
-.worlds-bg {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: -1;
-  overflow: hidden;
-  background: #2a2a44;
-}
 .worlds-canvas {
   position: absolute;
   top: 0;
