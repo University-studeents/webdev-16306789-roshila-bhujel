@@ -174,14 +174,6 @@ if (check) {
   });
 }
 })();
-function wrapY(ctx, can) {
-  var h = this.height || this.size * 2 || 0,
-      span = can.height + h + 100,
-      top = this.y + (this.distance || 1) * can._y;
-  if (top < -h - 50) this.y += span;
-  else if (top > can.height + 50) this.y -= span;
-}
-
 whenReady(function () {
   var can = window.Canvallax({
     className: "bg-canvas",
