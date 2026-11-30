@@ -3447,7 +3447,6 @@ html.welcome-open #root {
     transition: opacity 0.4s ease;
   }
 
-  html.welcome-open .bg-canvas,
   html.welcome-open #root {
     transform: none;
   }
