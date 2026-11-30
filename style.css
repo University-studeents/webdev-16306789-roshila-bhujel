@@ -94,17 +94,6 @@ h2:focus {
 .skip:focus {
   left: 1rem;
 }
-.world-fallback {
-  display: none;
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background-size: cover;
-  background-position: center;
-  opacity: 0;
-}
 .progress {
   position: fixed;
   top: 0;
