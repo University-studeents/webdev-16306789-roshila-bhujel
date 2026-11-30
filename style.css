@@ -32,6 +32,9 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
+.worlds-bg {
+  display: none;
+}
 h1,
 h2,
 h3,
@@ -152,15 +155,7 @@ header.site.scrolled {
   box-shadow: 0 1px 0 var(--line);
 }
 .logo {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  color: #fff;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
-  text-decoration: none;
-  font-family: var(--display);
-  font-size: 1.25rem;
-  font-weight: 600;
+  display: none;
 }
 .logo b {
   color: #ffe2b8;
