@@ -36,7 +36,8 @@ body {
   display: none;
 }
 #cwh-header {
-  position: fixed;
+  /* sits at the top of the front page only and scrolls away with it */
+  position: absolute;
   top: 0;
   left: 0;
   z-index: 300;
@@ -53,9 +54,12 @@ body {
   color: #1a2e4a;
 }
 .cwh-icon {
-  width: 80px;
-  height: 60px;
+  display: block;
+  width: 110px;
+  height: 110px;
   flex-shrink: 0;
+  border-radius: 24px;
+  box-shadow: 0 4px 14px rgba(31, 43, 36, 0.12);
 }
 .cwh-wordmark {
   display: flex;
@@ -1772,6 +1776,50 @@ html.welcome-open body {
 
   100% {
     transform: translate(-3px, 2px) rotate(1deg);
+  }
+}
+
+/* Welcome screen shows only the centred logo, not the header one */
+html.welcome-open #cwh-header {
+  display: none;
+}
+
+/* Logo centred above the top bar of the welcome title */
+.uiverse-title-pattern .welcome-logo {
+  display: block;
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 1.4rem;
+  border-radius: 32px;
+  box-shadow: 0 10px 30px rgba(57, 20, 115, 0.18);
+  opacity: 0;
+  /* same loop and timing as the WELLBEING HUB letters */
+  animation: tp-logoIntro var(--reset-time) cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+@keyframes tp-logoIntro {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(-40px) scale(1.5) rotate(-8deg);
+  }
+  30%,
+  68% {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+  92%,
+  100% {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(-40px) scale(1.5) rotate(-8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uiverse-title-pattern .welcome-logo {
+    opacity: 1;
   }
 }
 
