@@ -747,6 +747,15 @@ header.site.scrolled .logo b {
   padding: 0.3em 0.9em;
   font-size: 0.88rem;
 }
+/* Image used as a category icon (e.g. Mind), sized like the emoji icons */
+.cat-img {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  object-fit: contain;
+  vertical-align: -0.2em;
+  mix-blend-mode: multiply; /* drops the image's white background */
+}
 .svc-icon {
   font-size: 2.2rem;
   width: 58px;
@@ -3294,6 +3303,54 @@ html.welcome-open #cwh-header {
   height: 48px;
   font-size: 1.8rem;
   border-radius: 14px;
+}
+
+/* Photo on each service card. The emoji stays underneath as a fallback:
+   if the photo file is missing, the <img> hides itself and the emoji shows. */
+.svc-photo {
+  position: relative;
+  overflow: hidden;
+}
+.svc-ring-body .svc-photo {
+  width: 100%;
+  height: 96px;
+  border-radius: 14px;
+}
+.svc-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* fill the box without stretching */
+  border-radius: inherit;
+}
+/* Detail view: show the service photo as a banner instead of the small icon */
+.dive-icon.dive-photo {
+  position: relative;
+  overflow: hidden;
+  width: min(420px, 100%);
+  height: 210px;
+  border-radius: 24px;
+}
+.dive-icon.dive-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* No photo file for this service yet: fall back to the normal small icon box */
+.dive-icon.dive-photo:has(img[style*="display: none"]) {
+  width: 80px;
+  height: 80px;
+}
+/* A category icon image (e.g. Mind) is an icon, not a photo: keep it centred and whole */
+.svc-photo img.cat-img {
+  position: static;
+  width: 1.7em;
+  height: 1.7em;
+  object-fit: contain;
+  border-radius: 0;
 }
 
 .svc-ring-body .svc-name {
