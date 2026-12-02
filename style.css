@@ -597,7 +597,14 @@ header.site.scrolled {
   align-items: center;
 }
 .hero-copy {
-  background: #fffcf5e6;
+  /* frosted glass: the sky shows through, blurred, behind the text */
+  background: rgba(255, 252, 245, 0.55);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 20px 40px -24px rgba(20, 40, 70, 0.45);
   border-radius: 32px;
   padding: clamp(1.4rem, 3vw, 2.4rem);
 }
@@ -1427,6 +1434,15 @@ textarea:focus {
 .ct-info {
   padding: clamp(1.4rem, 3vw, 2.1rem);
   position: relative;
+  /* frosted glass over the night sky; a little more solid than the home
+     box so the dark text stays easy to read against the dark sky */
+  background: rgba(255, 252, 245, 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 24px 48px -26px rgba(5, 10, 30, 0.7);
 }
 .ct-info dl {
   margin: 0 0 1.2rem;
