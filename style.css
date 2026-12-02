@@ -26,7 +26,7 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  background: #fffcf5;
+  background: #07588a; /* sky blue behind the animated sky canvas */
   font-family: var(--body);
   line-height: 1.65;
   overflow-x: hidden;
@@ -34,6 +34,31 @@ body {
 }
 .worlds-bg {
   display: none;
+}
+/* Animated sky (clouds + stars) drawn by script.js behind the whole site */
+.bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  transform-origin: center;
+  transition: transform 1.8s cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+/* gentle zoom-out when leaving the welcome screen */
+html.welcome-open .bg-canvas {
+  transform: scale(1.15);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg-canvas {
+    transition: none;
+  }
+  html.welcome-open .bg-canvas {
+    transform: none;
+  }
 }
 #cwh-header {
   /* sits at the top of the front page only and scrolls away with it */
