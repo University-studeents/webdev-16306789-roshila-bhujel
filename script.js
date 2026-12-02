@@ -50,7 +50,6 @@ var welcome = document.getElementById("welcome");
 if (!welcome) return;
 var root = document.documentElement;
 var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var check = welcome.querySelector(".gb-area input");
 var left = false;
 root.classList.add("welcome-open");
 function enter() {
@@ -64,18 +63,16 @@ function enter() {
     if (hero) hero.focus({ preventScroll: true });
   }, reduce ? 400 : 1100);
 }
-if (check) {
-  check.addEventListener("change", function () {
-    if (!check.checked) return;
-    check.disabled = true;
-    setTimeout(enter, reduce ? 200 : 900);
-  });
-  check.addEventListener("keydown", function (e) {
-    if (e.key !== "Enter") return;
-    e.preventDefault();
-    check.click();
-  });
+/* the welcome screen plays for 4 seconds, then the home page opens by itself */
+var timer = setTimeout(enter, 4000);
+/* a click or key press skips straight to the home page */
+function skip() {
+  clearTimeout(timer);
+  window.removeEventListener("keydown", skip);
+  enter();
 }
+welcome.addEventListener("click", skip);
+window.addEventListener("keydown", skip);
 })();
 /* Sky background: drifting clouds and stars (restored from the earlier version) */
 /*! Canvallax, v1.2.1 (built 2015-11-13) https://github.com/shshaw/Canvallax.js @preserve */
