@@ -32,9 +32,6 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
-.worlds-bg {
-  display: none;
-}
 /* Animated sky (clouds + stars) drawn by script.js behind the whole site */
 .bg-canvas {
   position: fixed;
@@ -66,10 +63,8 @@ html.welcome-open .bg-canvas {
   top: 0;
   left: 0;
   z-index: 300;
-  padding: 0.75rem 1.25rem;
-  background: #fffcf5;
-  border-bottom: 1px solid rgba(0,0,0,0.08);
-  width: 100%;
+  /* just the logo, sitting on the sky in the same row as the menu */
+  padding: 0.75rem clamp(1rem, 4vw, 2.6rem);
 }
 .cwh-logo-link {
   display: flex;
@@ -80,45 +75,11 @@ html.welcome-open .bg-canvas {
 }
 .cwh-icon {
   display: block;
-  width: 110px;
-  height: 110px;
+  width: 88px;
+  height: 88px;
   flex-shrink: 0;
-  border-radius: 24px;
+  border-radius: 22px;
   box-shadow: 0 4px 14px rgba(31, 43, 36, 0.12);
-}
-.cwh-wordmark {
-  display: flex;
-  flex-direction: column;
-  gap: 0.05rem;
-}
-.cwh-name {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.25;
-  font-weight: 600;
-  color: #1a2e4a;
-  font-family: var(--body);
-}
-.cwh-name strong {
-  font-weight: 700;
-}
-.cwh-name em {
-  color: #2d7db3;
-  font-style: italic;
-}
-.cwh-tagline {
-  margin: 0;
-  font-style: italic;
-  color: #2d7db3;
-  font-size: 0.8rem;
-  font-family: var(--body);
-}
-.cwh-sub {
-  margin: 0;
-  font-size: 0.72rem;
-  color: #444;
-  letter-spacing: 0.03em;
-  font-family: var(--body);
 }
 h1,
 h2,
@@ -226,9 +187,9 @@ header.site {
   z-index: 150;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end; /* "Bigger text" / menu button on the right */
   gap: 1rem;
-  padding: 1rem clamp(1rem, 4vw, 2.6rem);
+  padding: 1.6rem clamp(1rem, 4vw, 2.6rem) 1rem;
   transition:
     padding 0.4s var(--ease),
     background 0.4s,
@@ -240,64 +201,92 @@ header.site.scrolled {
   background: #fffcf5f0;
   box-shadow: 0 1px 0 var(--line);
 }
-.logo {
-  display: none;
+/* menu pill centred in the bar, clear of the logo on the left */
+.dnav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 }
-.logo b {
-  color: #ffe2b8;
-  font-weight: 600;
-}
-header.site.scrolled .logo {
-  color: var(--ink);
-  text-shadow: none;
-}
-header.site.scrolled .logo b {
-  color: var(--accent);
-}
-.logo-mark {
-  width: 38px;
-  height: 38px;
-  transition: transform 0.6s var(--soft);
-}
-.logo-mark circle {
-  fill: var(--accent);
-}
-.logo-mark path {
-  fill: none;
-  stroke: #fffcf5;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-}
-.logo:hover .logo-mark {
-  transform: rotate(-12deg) scale(1.06);
-}
-.dnav ul {
+
+/*
+  From Uiverse.io by Pradeepsaranbishnoi - https://uiverse.io/Pradeepsaranbishnoi/heavy-dragonfly-92
+  MIT License, Copyright (c) Pradeepsaranbishnoi (Pradeep Saran)
+  Main navigation as sliding radio tabs (scoped as .nav-tab*)
+*/
+.nav-tabs {
   display: flex;
-  gap: 0.15rem;
-  list-style: none;
-  margin: 0;
-  padding: 0.3rem;
-  border-radius: 999px;
-  background: var(--paper-solid);
-  border: 1px solid var(--line);
+  position: relative;
+  background-color: #fff;
+  box-shadow: 0 0 1px 0 rgba(24, 94, 224, 0.15), 0 6px 12px 0 rgba(24, 94, 224, 0.15);
+  padding: 0.5rem;
+  border-radius: 99px;
 }
-.dnav a {
-  display: block;
-  padding: 0.5em 1.05em;
-  border-radius: 999px;
-  color: var(--ink);
-  text-decoration: none;
+.nav-tab-input {
+  /* hidden but still reachable with the keyboard */
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.nav-tab {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  width: 6.4em;
+  font-size: 0.95rem;
+  color: black;
   font-weight: 500;
-  transition:
-    background 0.3s,
-    color 0.3s;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: color 0.15s ease-in;
 }
-.dnav a:hover {
-  background: #1f2b2412;
+.nav-tab-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  position: absolute;
+  top: 1px;
+  right: 6px;
+  font-size: 11px;
+  border-radius: 50%;
+  margin: 0;
+  background-color: #e6eef9;
+  transition: 0.15s ease-in;
 }
-.dnav a[aria-current] {
-  background: var(--accent);
+.nav-tab-input:checked + .nav-tab {
+  color: #185ee0;
+}
+.nav-tab-input:checked + .nav-tab > .nav-tab-badge {
+  background-color: #185ee0;
   color: #fff;
+}
+.nav-tab-input:focus-visible + .nav-tab {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.nav-tab-glider {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  display: flex;
+  height: 40px;
+  font-size: 0.95rem;
+  width: 6.4em;
+  background-color: #e6eef9;
+  z-index: 1;
+  border-radius: 99px;
+  transform: translateX(calc(var(--active, 0) * 100%));
+  transition: 0.25s ease-out;
+}
+/* on the front page no section is selected yet */
+.nav-tabs-idle .nav-tab-glider {
+  opacity: 0;
 }
 .tools {
   display: flex;
