@@ -3287,3 +3287,46 @@ html.welcome-open #root {
     grid-template-columns: 1fr;
   }
 }
+
+/* glass shine: a soft white streak slides diagonally across the glass boxes */
+.hero-copy::after,
+.ct-form::after,
+.ct-info::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    transparent 42%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 58%,
+    transparent 100%
+  );
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  background-position: 150% 0;
+  animation: glass-shine 6s ease-in-out infinite;
+}
+.ct-info::after {
+  animation-delay: 0.8s; /* the two contact cards shine one after the other */
+}
+@keyframes glass-shine {
+  0% {
+    background-position: 150% 0;
+  }
+  45%,
+  100% {
+    background-position: -50% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy::after,
+  .ct-form::after,
+  .ct-info::after {
+    animation: none;
+    background: none;
+  }
+}
