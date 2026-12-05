@@ -26,6 +26,75 @@ function trapTab(e, box) {
 }
 
 
+/* ---------- Glossy animated buttons ----------
+   The button text stays in index.html. Here we only wrap it in the
+   decorative layers (glass, shine, particles, click splash) that the
+   glossy style in style.css needs. */
+var SPLASH_LINES = [
+  "M93.3368 136.663C49.6104 128.127 30.5087 134.168 2.08112 145.122",
+  "M94.6914 170.451C55.042 190.819 43.7361 207.401 28.1198 233.623",
+  "M147.365 181.074C124.487 219.412 123.652 239.483 124.252 270.021",
+  "M209.461 179.848L209.461 271.744",
+  "M271.59 181.074C294.468 219.412 295.303 239.483 294.703 270.021",
+  "M327.264 170.451C366.913 190.819 378.219 207.401 393.835 233.623",
+  "M329.618 136.663C373.345 128.127 392.446 134.168 420.874 145.122",
+  "M328.313 104.665C355.465 69.244 373.772 61.0955 402.313 50.4414",
+  "M268.666 93.3922C282.624 50.9621 297.219 37.204 320.646 17.6894",
+  "M209.461 93.5837L209.461 1.68781",
+  "M150.289 93.3922C136.331 50.9621 121.736 37.204 98.3089 17.6894",
+  "M93.6422 104.665C66.4898 69.244 48.1828 61.0955 19.6421 50.4414"
+];
+var PARTICLES = [
+  "--a:-45deg;--x:53%;--y:15%;--d:4em;--f:0.7;--t:0.15",
+  "--a:150deg;--x:40%;--y:70%;--d:7.5em;--f:0.8;--t:0.08",
+  "--a:10deg;--x:90%;--y:65%;--d:7em;--f:0.6;--t:0.25",
+  "--a:-120deg;--x:15%;--y:10%;--d:4em",
+  "--a:-175deg;--x:10%;--y:25%;--d:5.25em;--f:0.6;--t:0.32",
+  "--a:-18deg;--x:80%;--y:25%;--d:4.75em;--f:0.5;--t:0.4",
+  "--a:-30deg;--x:60%;--y:45%;--d:9em;--f:0.9;--t:0.5",
+  "--a:175deg;--x:9%;--y:30%;--d:6em;--f:0.95;--t:0.6",
+  "--a:-10deg;--x:89%;--y:25%;--d:4.5em;--f:0.55;--t:0.67",
+  "--a:-140deg;--x:40%;--y:10%;--d:5em;--f:0.85;--t:0.75",
+  "--a:90deg;--x:45%;--y:65%;--d:4em;--f:0.5;--t:0.83",
+  "--a:30deg;--x:70%;--y:80%;--d:6.5em;--f:0.75;--t:0.92"
+];
+var GLOSS_BEFORE =
+  '<svg class="gb-splash" width="423" height="274" viewBox="0 0 423 274" fill="none" stroke="currentColor" aria-hidden="true">' +
+  SPLASH_LINES.map(function (d) { return '<path d="' + d + '" stroke-linecap="round"></path>'; }).join("") +
+  "</svg>" +
+  '<span class="gb-particles" aria-hidden="true">' +
+  PARTICLES.map(function (p) { return '<span class="gb-particle" style="' + p + '"></span>'; }).join("") +
+  "</span>" +
+  '<span class="gb-electric" aria-hidden="true"></span>' +
+  '<span class="gb-glass" aria-hidden="true"></span>' +
+  '<span class="gb-reflex" aria-hidden="true"></span>' +
+  '<span class="gb-outline" aria-hidden="true"><span class="gb-rainbow"></span></span>';
+var GLOSS_AFTER =
+  '<span class="gb-liquid" aria-hidden="true"><span class="gb-wave"></span></span>' +
+  '<span class="gb-bg" aria-hidden="true"></span>';
+
+$$(".btn.primary, .btn.ghost").forEach(function (btn) {
+  var wrap = document.createElement("span");
+  var text = document.createElement("span");
+  wrap.className = "gb-wrap";
+  text.className = "gb-text";
+  while (btn.firstChild) text.appendChild(btn.firstChild); /* keep the HTML text as it is */
+  wrap.innerHTML = GLOSS_BEFORE;
+  wrap.appendChild(text);
+  wrap.insertAdjacentHTML("beforeend", GLOSS_AFTER);
+  btn.appendChild(wrap);
+
+  /* purple splash when the button is clicked */
+  var zapTimer;
+  btn.addEventListener("click", function () {
+    clearTimeout(zapTimer);
+    wrap.classList.remove("is-zap");
+    requestAnimationFrame(function () { wrap.classList.add("is-zap"); });
+    zapTimer = setTimeout(function () { wrap.classList.remove("is-zap"); }, 900);
+  });
+});
+
+
 /* ---------- Scrolling to a section ---------- */
 function goTo(id) {
   var section = document.getElementById(id);
@@ -296,119 +365,21 @@ $$(".dive").forEach(function (box) {
 });
 
 
-/* ---------- 02 Events: the week calendar ---------- */
-var cal = $("#calendar");
-var evCards = $$(".ev-card");
+/* ---------- 02 Events: booking cards ---------- */
+var evCards = $$(".ev-card2");
 var DAY_MS = 864e5;
-
 function parseDate(s) { var p = s.split("-"); return new Date(+p[0], p[1] - 1, +p[2]); }
-function isoDate(d) {
-  return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
-}
-function fmt(d, opts) { return d.toLocaleDateString("en-GB", opts); }
-function longDate(d) { return fmt(d, { weekday: "long", day: "numeric", month: "long" }); }
-function shortDate(d) { return fmt(d, { weekday: "short", day: "numeric", month: "short" }); }
-
-var calStart = parseDate(cal.dataset.start);
-var dayCount = +cal.dataset.days;
-var days = [];
-for (var i = 0; i < dayCount; i++) {
-  days.push(new Date(calStart.getFullYear(), calStart.getMonth(), calStart.getDate() + i));
-}
 var today = new Date(); today.setHours(0, 0, 0, 0);
-var todayIndex = Math.round((today - calStart) / DAY_MS);
 
-function eventsOn(i) {
-  var iso = isoDate(days[i]);
-  return evCards.filter(function (ev) { return ev.dataset.date === iso; });
-}
-function firstWithEvents(from, to) {
-  for (var k = from; k < to; k++) if (eventsOn(k).length) return k;
-  return from;
-}
-
-/* month drop-down */
-var monthSelect = $("#mc-month");
-var months = [];
-days.forEach(function (d, k) {
-  var key = d.getFullYear() * 12 + d.getMonth();
-  if (!months.some(function (m) { return m.key === key; })) {
-    months.push({ key: key, first: k });
-    var opt = document.createElement("option");
-    opt.value = key;
-    opt.textContent = fmt(d, { month: "short", year: "numeric" });
-    monthSelect.appendChild(opt);
-  }
-});
-monthSelect.addEventListener("change", function () {
-  var m = months.findIndex(function (x) { return x.key == monthSelect.value; });
-  var end = m + 1 < months.length ? months[m + 1].first : dayCount;
-  selectDay(firstWithEvents(months[m].first, end));
-});
-
-/* week buttons */
-var weeks = Math.ceil(dayCount / 7);
-var selected = firstWithEvents(Math.max(0, Math.min(todayIndex, dayCount - 1)), dayCount);
-function goWeek(w) { selectDay(firstWithEvents(w * 7, Math.min(dayCount, w * 7 + 7))); }
-$("#mc-prev").addEventListener("click", function () { goWeek(Math.floor(selected / 7) - 1); });
-$("#mc-next").addEventListener("click", function () { goWeek(Math.floor(selected / 7) + 1); });
-
-var nextWithEvents = -1;
-$("#ev-next-btn").addEventListener("click", function () { if (nextWithEvents >= 0) selectDay(nextWithEvents); });
-
-function selectDay(n) {
-  selected = n;
-  var week = Math.floor(n / 7);
-  var dayBox = $("#mc-days"), dotBox = $("#mc-dots");
-  dayBox.innerHTML = "";
-  $$(".mc-dot", dotBox).forEach(function (dot) { dot.remove(); });
-
-  for (var f = week * 7; f < Math.min(dayCount, week * 7 + 7); f++) {
-    var count = eventsOn(f).length;
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "mc-day" + (f === n ? " mc-day-active" : "") + (count ? "" : " mc-day-empty");
-    btn.setAttribute("aria-pressed", f === n);
-    btn.setAttribute("aria-label", longDate(days[f]) + ", " +
-      (count ? count + " event" + (count > 1 ? "s" : "") : "no events"));
-    btn.innerHTML = '<span class="mc-day-number">' + days[f].getDate() + '</span><span class="mc-day-name">' +
-      (f === todayIndex ? "Today" : fmt(days[f], { weekday: "short" })) + "</span>";
-    btn.addEventListener("click", selectDay.bind(null, f));
-    dayBox.appendChild(btn);
-
-    var dot = document.createElement("span");
-    dot.className = "mc-dot" + (f === n ? " mc-dot-active" : count ? " mc-dot-has" : "");
-    dotBox.appendChild(dot);
-  }
-
-  var weekDays = days.slice(week * 7, Math.min(dayCount, week * 7 + 7));
-  $("#mc-week-label").textContent = fmt(weekDays[0], { day: "numeric", month: "short" }) + " – " +
-    fmt(weekDays[weekDays.length - 1], { day: "numeric", month: "short" });
-  $("#mc-prev").disabled = week === 0;
-  $("#mc-next").disabled = week >= weeks - 1;
-  monthSelect.value = days[n].getFullYear() * 12 + days[n].getMonth();
-
-  var todays = eventsOn(n);
-  $("#mc-info-text").textContent = (todays.length ? todays.length + " event" + (todays.length > 1 ? "s" : "") : "Nothing on") +
-    " • " + shortDate(days[n]);
-  $("#ev-day-h").textContent = longDate(days[n]);
-
-  evCards.forEach(function (ev) { ev.hidden = true; });
-  todays.forEach(function (ev, k) {
-    ev.hidden = false;
-    ev.style.setProperty("--i", k);
-    ev.classList.remove("pop"); void ev.offsetWidth; ev.classList.add("pop"); /* replay the pop-in */
+/* if a photo file is missing, swap the broken image for the coloured panel */
+$$("img.ev-photo").forEach(function (img) {
+  img.addEventListener("error", function () {
+    var panel = document.createElement("div");
+    panel.className = "ev-photo ev-photo-empty";
+    panel.setAttribute("aria-hidden", "true");
+    img.replaceWith(panel);
   });
-
-  nextWithEvents = -1;
-  for (var g = n + 1; g < dayCount; g++) if (eventsOn(g).length) { nextWithEvents = g; break; }
-  $("#ev-empty").hidden = todays.length > 0;
-  $("#ev-next-btn").hidden = nextWithEvents < 0;
-  if (nextWithEvents >= 0) $("#ev-next-date").textContent = shortDate(days[nextWithEvents]);
-}
-
-cal.hidden = false;
-selectDay(selected);
+});
 
 /* little number on the Events tab: sessions in the next 7 days */
 var soon = evCards.filter(function (ev) {
@@ -447,16 +418,17 @@ function showError(input, errorId, on) {
 }
 
 function openBooking(ev, opener) {
-  var info = $(".ev-info p", ev).textContent.split(" · ");
   bk.ev = ev;
   bk.opener = opener;
   bk.open = true;
   portal.style.setProperty("--c", ev.style.getPropertyValue("--c"));
   setText("cat", $(".tag", ev).textContent);
-  setText("title", $("h4", ev).textContent);
-  setText("when", info.join(" · "));
-  setText("date", info[0]);
-  setText("time", info[1]);
+  var date = $(".ev-date-text", ev).textContent;
+  var time = $(".ev-time", ev).textContent;
+  setText("title", $(".ev-title", ev).textContent);
+  setText("when", date + " · " + time + " · " + $(".ev-place", ev).textContent);
+  setText("date", date);
+  setText("time", time);
 
   /* start with an empty form */
   $("#bName").value = "";
@@ -558,9 +530,7 @@ function updatePlaces(ev, left) {
   var total = +ev.dataset.spaces;
   var line = $("[data-places]", ev);
   ev.dataset.left = left;
-  $(".spaces", ev).setAttribute("aria-label", left + " of " + total + " places left");
-  $(".spaces span", ev).style.width = (left / total) * 100 + "%";
-  line.textContent = left === 0 ? $("#ev-full-text").textContent : left + " places left";
+  line.textContent = left === 0 ? $("#ev-full-text").textContent : left + (left === 1 ? " place left" : " places left");
   line.classList.toggle("few", left < 5);
   $("button", ev).disabled = left === 0;
 }
@@ -627,8 +597,8 @@ function enter() {
     if (hero) hero.focus({ preventScroll: true });
   }, reduce ? 400 : 1100);
 }
-/* the welcome screen plays for 6 seconds, then the home page opens by itself */
-var timer = setTimeout(enter, 6000);
+/* the welcome screen plays for 5 seconds, then the home page opens by itself */
+var timer = setTimeout(enter, 5000);
 /* a click or key press skips straight to the home page */
 function skip() {
   clearTimeout(timer);
