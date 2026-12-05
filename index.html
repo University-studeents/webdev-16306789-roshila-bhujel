@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <!-- hide the home page straight away so only the welcome screen shows at first -->
+  <script>document.documentElement.classList.add("welcome-open");</script>
   <script defer src="script.js"></script>
 </head>
 <body>
@@ -56,6 +58,8 @@
     </div>
   </section>
 
+  <!-- Everything below fades in once the welcome screen has finished -->
+  <div id="page">
   <div id="ripples" aria-hidden="true"></div>
   <div class="progress" id="progress-bar" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to main content</a>
@@ -1079,6 +1083,7 @@
       <p class="foot-legal">© 2026 Community Wellbeing Hub · Some interface elements adapted from <a href="https://uiverse.io">Uiverse.io</a> (MIT License).</p>
     </div>
   </footer>
+  </div><!-- end of #page -->
 
   <!-- ============ SERVICE DETAILS (open when a service card is clicked) ============ -->
   <div class="dive" id="svc-1" role="dialog" aria-modal="true" aria-labelledby="svc-1-title" style="--c: #3c6a8a;" hidden>
