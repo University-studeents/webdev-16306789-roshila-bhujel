@@ -619,15 +619,16 @@ function enter() {
   if (left) return;
   left = true;
   welcome.classList.add("is-leaving");
-  root.classList.remove("welcome-open");
   setTimeout(function () {
+    /* the home page only fades in once the welcome screen has fully gone */
+    root.classList.remove("welcome-open");
     welcome.remove();
     var hero = document.getElementById("h-hero");
     if (hero) hero.focus({ preventScroll: true });
   }, reduce ? 400 : 1100);
 }
-/* the welcome screen plays for 4 seconds, then the home page opens by itself */
-var timer = setTimeout(enter, 4000);
+/* the welcome screen plays for 6 seconds, then the home page opens by itself */
+var timer = setTimeout(enter, 6000);
 /* a click or key press skips straight to the home page */
 function skip() {
   clearTimeout(timer);
