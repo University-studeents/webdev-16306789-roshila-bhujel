@@ -17,6 +17,10 @@
 html.big {
   --fs: 1.25rem;
 }
+/* Anything marked "hidden" in index.html stays hidden until script.js shows it */
+[hidden] {
+  display: none !important;
+}
 * {
   box-sizing: border-box;
 }
