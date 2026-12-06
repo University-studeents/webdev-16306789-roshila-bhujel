@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Services | WellBeingHub</title>
+  <meta name="description" content="WellBeingHub: free local support for mind, body and family." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body data-sky="0.25">
+  <div id="cwh-header">
+    <a href="index.html" class="cwh-logo-link">
+      <img class="cwh-icon" src="logo.jpg" alt="Community Wellbeing Hub" width="110" height="110" />
+    </a>
+  </div>
+
+  <!-- Everything below fades in once the welcome screen has finished -->
+  <div id="page">
+  <div id="ripples" aria-hidden="true"></div>
+  <div class="progress" id="progress-bar" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <!-- ============ HEADER AND NAVIGATION ============ -->
+  <header class="site">
+    <!--
+      From Uiverse.io by Pradeepsaranbishnoi - https://uiverse.io/Pradeepsaranbishnoi/heavy-dragonfly-92
+      MIT License, Copyright (c) Pradeepsaranbishnoi (Pradeep Saran)
+    -->
+    <nav aria-label="Main" class="dnav">
+      <div class="nav-tabs" style="--active: 1;">
+        <a class="nav-tab" href="index.html">Home</a>
+        <a class="nav-tab" href="services.html" aria-current="page">Services</a>
+        <a class="nav-tab" href="events.html">Events</a>
+        <a class="nav-tab" href="stories.html">Stories</a>
+        <a class="nav-tab" href="contact.html">Contact</a>
+        <span class="nav-tab-glider" aria-hidden="true"></span>
+      </div>
+    </nav>
+    <div class="tools">
+      <button class="pill-btn" id="big-text" aria-pressed="false"><span aria-hidden="true">A+</span> <span class="lbl">Bigger text</span></button>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <nav id="mnav" class="mnav" aria-label="Mobile" aria-hidden="true" inert>
+    <a href="index.html" style="--i: 0;"><small>01</small>Home</a>
+    <a href="services.html" aria-current="page" style="--i: 1;"><small>02</small>Services</a>
+    <a href="events.html" style="--i: 2;"><small>03</small>Events</a>
+    <a href="stories.html" style="--i: 3;"><small>04</small>Stories</a>
+    <a href="contact.html" style="--i: 4;"><small>05</small>Contact</a>
+    <p class="mnav-call">Prefer to talk? <strong>000 0000 0000</strong></p>
+  </nav>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============ 01 SERVICES ============ -->
+    <section class="world" id="discover" data-world data-accent="#2f7a45" aria-labelledby="h-svc">
+      <div class="world-inner">
+        <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> 01 · Service directory</p>
+        <h2 id="h-svc" tabindex="-1">Discover <em>support</em></h2>
+        <p class="lead">Choose a topic or search. Use the arrows to turn the cards, then tap one to read more.</p>
+
+        <div class="svc-tools">
+          <div class="search">
+            <label for="q" class="sr">Search services</label>
+            <span aria-hidden="true">⌕</span>
+            <input id="q" type="search" placeholder="Search: anxiety, walking, debt…" />
+          </div>
+          <div class="chips" role="group" aria-label="Filter by topic">
+            <button class="chip" data-cat="all" aria-pressed="true"><span aria-hidden="true">✦</span> Everything</button>
+            <button class="chip" data-cat="mental" aria-pressed="false"><span aria-hidden="true"><img src="mind-icon.png" alt="" class="cat-img" /></span> Mind</button>
+            <button class="chip" data-cat="physical" aria-pressed="false"><span aria-hidden="true">🌿</span> Body</button>
+            <button class="chip" data-cat="family" aria-pressed="false"><span aria-hidden="true">🪺</span> Family</button>
+            <button class="chip" data-cat="practical" aria-pressed="false"><span aria-hidden="true">🏡</span> Money &amp; home</button>
+          </div>
+        </div>
+        <p class="sr" aria-live="polite"><span id="svc-count">8</span> services shown</p>
+
+        <div class="svc-stage">
+          <div class="svc-ring" id="svc-ring" style="--n: 8; --rf: 2.414;">
+            <button class="svc-ring-card" data-svc="svc-1" data-cat="mental" aria-haspopup="dialog" style="--i: 0; --c: #3c6a8a; --cc: 183, 210, 228;">
+              <span class="svc-blob" aria-hidden="true"></span><span class="svc-blob-bg" aria-hidden="true"></span>
+              <span class="svc-ring-body">
+                <span class="svc-icon svc-photo" aria-hidden="true"><img src="mind-icon.png" alt="" class="cat-img" /></span>
+                <span class="tag">Mind</span>
+                <span class="svc-name">Talking Space</span>
+                <span class="svc-when">Mon &amp; Thu, 10am–4pm</span>
+                <span class="svc-dive" aria-hidden="true">Read more →</span>
+              </span>
+            </button>
+            <button class="svc-ring-card" data-svc="svc-2" data-cat="mental" aria-haspopup="dialog" style="--i: 1; --c: #3c6a8a; --cc: 190, 226, 198;">
+              <span class="svc-blob" aria-hidden="true"></span><span class="svc-blob-bg" aria-hidden="true"></span>
+              <span class="svc-ring-body">
+                <span class="svc-icon svc-photo" aria-hidden="true"><img src="mind-icon.png" alt="" class="cat-img" /><img src="photos/calm-minds.jpg" alt="" loading="lazy" /></span>
+                <span class="tag">Mind</span>
+                <span class="svc-name">Calm Minds course</span>
+                <span class="svc-when">Wednesdays, 6pm</span>
+                <span class="svc-dive" aria-hidden="true">Read more →</span>
+              </span>
+            </button>
+            <button class="svc-ring-card" data-svc="svc-3" data-cat="physical" aria-haspopup="dialog" style="--i: 2; --c: #2f7a45; --cc: 246, 214, 168;">
+              <span class="svc-blob" aria-hidden="true"></span><span class="svc-blob-bg" aria-hidden="true"></span>
+              <span class="svc-ring-body">
+                <span class="svc-icon svc-photo" aria-hidden="true">🌿</span>
+                <span class="tag">Body</span>
+                <span class="svc-name">Wellbeing walks</span>
+                <span class="svc-when">Tuesdays, 10:30am</span>
+                <span class="svc-dive" aria-hidden="true">Read more →</span>
+              </span>
+            </button>
+            <button class="svc-ring-card" data-svc="svc-4" data-cat="physical" aria-haspopup="dialog" style="--i: 3; --c: #2f7a45; --cc: 244, 196, 203;">
+              <span class="svc-blob" aria-hidden="true"></span><span class="svc-blob-bg" aria-hidden="true"></span>
+              <span class="svc-ring-body">
+                <span class="svc-icon svc-photo" aria-hidden="true">🌿</span>
+                <span class="tag">Body</span>
+                <span class="svc-name">Chair-based exercise</span>
+                <span class="svc-when">Fridays, 11am</span>
+                <span class="svc-dive" aria-hidden="true">Read more →</span>
+              </span>
+            </button>
+            <button class="svc-ring-card" data-svc="svc-5" data-cat="family" aria-haspopup="dialog" style="--i: 4; --c: #b23a4b; --cc: 183, 210, 228;">
+              <span class="svc-blob" aria-hidden="true"></span><span class="svc-blob-bg" aria-hidden="true"></span>
+              <span class="svc-ring-body">
+                <span class="svc-icon svc-photo" aria-hidden="true">🪺<img src="photos/stay-and-play.jpg" alt="" loading="lazy" /></span>
+                <span class="tag">Family</span>
+                <span class="svc-name">Stay &amp; Play</span>
+                <span class="svc-when">Mon–Wed, 9:30am</span>
+                <span class="svc-dive" aria-hidden="true">Read more →</span>
+              </span>
+            </button>
+            <button class="svc-ring-card" data-svc="svc-6" data-cat="family" aria-haspopup="dialog" style="--i: 5; --c: #b23a4b; --cc: 190, 226, 198;">
+              <span class="svc-blob" aria-hidden="true"></span><span class="svc-blob-bg" aria-hidden="true"></span>
+              <span class="svc-ring-body">
+                <span class="svc-icon svc-photo" aria-hidden="true">🪺</span>
+                <span class="tag">Family</span>
+                <span class="svc-name">Young Carers Club</span>
+                <span class="svc-when">Thursdays after school</span>
+                <span class="svc-dive" aria-hidden="true">Read more →</span>
+              </span>
+            </button>
+            <button class="svc-ring-card" data-svc="svc-7" data-cat="practical" aria-haspopup="dialog" style="--i: 6; --c: #a35d12; --cc: 246, 214, 168;">
+              <span class="svc-blob" aria-hidden="true"></span><span class="svc-blob-bg" aria-hidden="true"></span>
+              <span class="svc-ring-body">
+                <span class="svc-icon svc-photo" aria-hidden="true">🏡</span>
+                <span class="tag">Money &amp; home</span>
+                <span class="svc-name">Money &amp; benefits advice</span>
+                <span class="svc-when">Tue &amp; Fri</span>
+                <span class="svc-dive" aria-hidden="true">Read more →</span>
+              </span>
+            </button>
+            <button class="svc-ring-card" data-svc="svc-8" data-cat="practical" aria-haspopup="dialog" style="--i: 7; --c: #a35d12; --cc: 244, 196, 203;">
+              <span class="svc-blob" aria-hidden="true"></span><span class="svc-blob-bg" aria-hidden="true"></span>
+              <span class="svc-ring-body">
+                <span class="svc-icon svc-photo" aria-hidden="true">🏡<img src="photos/digital-skills.jpg" alt="" loading="lazy" /></span>
+                <span class="tag">Money &amp; home</span>
+                <span class="svc-name">Digital Skills Café</span>
+                <span class="svc-when">Thursdays, 2pm</span>
+                <span class="svc-dive" aria-hidden="true">Read more →</span>
+              </span>
+            </button>
+          </div>
+          <div class="svc-turn">
+            <button type="button" class="svc-turn-btn" data-turn="-1" aria-label="Turn the cards left">‹</button>
+            <button type="button" class="svc-turn-btn" data-turn="1" aria-label="Turn the cards right">›</button>
+          </div>
+          <p class="empty" id="svc-empty" hidden>Nothing found for "<span id="svc-empty-word"></span>". Try another word, or call us and we'll point you the right way.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-foot">
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <img src="logo.jpg" alt="Community Wellbeing Hub" width="72" height="72" />
+        <p>Free local support for your mind, your body and your family.</p>
+      </div>
+      <nav class="foot-col" aria-label="Footer">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="foot-col">
+        <h3>Visit us</h3>
+        <p>London<br />Dagenham RM10 7BN</p>
+        <p>Mon–Fri 9am–6pm<br />Sat 10am–2pm</p>
+      </div>
+      <div class="foot-col">
+        <h3>Get in touch</h3>
+        <p><a href="tel:02000000000">000 0000 0000</a><br /><a href="communitywellbeinghub@co.uk">communitywellbeinghub@co.uk</a></p>
+      </div>
+      <p class="foot-urgent"><strong>Need help right now?</strong> Call 999 in an emergency, NHS 111 (option 2) for urgent mental health support, or text SHOUT to 85258.</p>
+      
+  </footer>
+  </div><!-- end of #page -->
+
+  <!-- ============ SERVICE DETAILS (open when a service card is clicked) ============ -->
+  <div class="dive" id="svc-1" role="dialog" aria-modal="true" aria-labelledby="svc-1-title" style="--c: #3c6a8a;" hidden>
+    <div class="dive-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="dive-content">
+      <button class="dive-close" data-close aria-label="Close and go back">← Back</button>
+      <span class="dive-icon" aria-hidden="true"><img src="mind-icon.png" alt="" class="cat-img" /></span>
+      <span class="tag">Mind</span>
+      <h2 id="svc-1-title">Talking Space</h2>
+      <p class="sr">Free, confidential chats with a trained listener.</p>
+      <p class="dive-long">Sometimes it helps to talk. Our trained volunteer listeners offer a calm, private space to talk about anything on your mind: stress, loneliness, grief or worry. Sessions last up to 50 minutes, and you can come back as often as you like.</p>
+      <dl class="facts">
+        <div><dt>Who it's for</dt><dd>Adults 18+</dd></div>
+        <div><dt>When</dt><dd>Mon &amp; Thu, 10am–4pm</dd></div>
+        <div><dt>How to join</dt><dd>Just drop in, no appointment needed</dd></div>
+        <div><dt>Where</dt><dd>Community Wellbeing Hub, 12 Example Street</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn primary" href="contact.html">Ask us about this →</a>
+        <button class="btn ghost" data-close>Keep exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dive" id="svc-2" role="dialog" aria-modal="true" aria-labelledby="svc-2-title" style="--c: #3c6a8a;" hidden>
+    <div class="dive-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="dive-content">
+      <button class="dive-close" data-close aria-label="Close and go back">← Back</button>
+      <span class="dive-icon dive-photo" aria-hidden="true"><img src="mind-icon.png" alt="" class="cat-img" /><img src="photos/calm-minds.jpg" alt="" /></span>
+      <span class="tag">Mind</span>
+      <h2 id="svc-2-title">Calm Minds course</h2>
+      <p class="sr">A 6-week NHS course for anxiety and low mood.</p>
+      <p class="dive-long">A friendly group course run by NHS Talking Therapies. Learn practical tools for managing worry, low mood and sleep. Groups are small (8–10 people), and you never have to speak unless you want to.</p>
+      <dl class="facts">
+        <div><dt>Who it's for</dt><dd>Adults, self-referral</dd></div>
+        <div><dt>When</dt><dd>Wednesdays, 6pm</dd></div>
+        <div><dt>How to join</dt><dd>Self-refer by phone or at reception</dd></div>
+        <div><dt>Where</dt><dd>Community Wellbeing Hub, 12 Example Street</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn primary" href="contact.html">Ask us about this →</a>
+        <button class="btn ghost" data-close>Keep exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dive" id="svc-3" role="dialog" aria-modal="true" aria-labelledby="svc-3-title" style="--c: #2f7a45;" hidden>
+    <div class="dive-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="dive-content">
+      <button class="dive-close" data-close aria-label="Close and go back">← Back</button>
+      <span class="dive-icon" aria-hidden="true">🌿</span>
+      <span class="tag">Body</span>
+      <h2 id="svc-3-title">Wellbeing walks</h2>
+      <p class="sr">Easy-paced 45-minute walks in Parsloes Park.</p>
+      <p class="dive-long">Gentle, sociable walks led by trained walk leaders. Routes are flat and step-free, with benches along the way. A great way to get moving, get outside and meet people.</p>
+      <dl class="facts">
+        <div><dt>Who it's for</dt><dd>Everyone, all fitness levels</dd></div>
+        <div><dt>When</dt><dd>Tuesdays, 10:30am</dd></div>
+        <div><dt>How to join</dt><dd>Meet at the park gates</dd></div>
+        <div><dt>Where</dt><dd>Community Wellbeing Hub, 12 Example Street</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn primary" href="contact.html">Ask us about this →</a>
+        <button class="btn ghost" data-close>Keep exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dive" id="svc-4" role="dialog" aria-modal="true" aria-labelledby="svc-4-title" style="--c: #2f7a45;" hidden>
+    <div class="dive-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="dive-content">
+      <button class="dive-close" data-close aria-label="Close and go back">← Back</button>
+      <span class="dive-icon" aria-hidden="true">🌿</span>
+      <span class="tag">Body</span>
+      <h2 id="svc-4-title">Chair-based exercise</h2>
+      <p class="sr">Seated strength and mobility for all.</p>
+      <p class="dive-long">A seated class to build strength, balance and flexibility, set to music. Ideal if you use a wheelchair, are recovering from illness or simply prefer to sit.</p>
+      <dl class="facts">
+        <div><dt>Who it's for</dt><dd>Older adults or limited mobility</dd></div>
+        <div><dt>When</dt><dd>Fridays, 11am</dd></div>
+        <div><dt>How to join</dt><dd>Book online or by phone</dd></div>
+        <div><dt>Where</dt><dd>Community Wellbeing Hub, 12 Example Street</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn primary" href="contact.html">Ask us about this →</a>
+        <button class="btn ghost" data-close>Keep exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dive" id="svc-5" role="dialog" aria-modal="true" aria-labelledby="svc-5-title" style="--c: #b23a4b;" hidden>
+    <div class="dive-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="dive-content">
+      <button class="dive-close" data-close aria-label="Close and go back">← Back</button>
+      <span class="dive-icon dive-photo" aria-hidden="true">🪺<img src="photos/stay-and-play.jpg" alt="" /></span>
+      <span class="tag">Family</span>
+      <h2 id="svc-5-title">Stay &amp; Play</h2>
+      <p class="sr">Play sessions for under-5s, plus support for parents.</p>
+      <p class="dive-long">Messy play, songs and stories for little ones, with a health visitor on hand once a month. Parents and carers can grab a cuppa, meet others and ask for help.</p>
+      <dl class="facts">
+        <div><dt>Who it's for</dt><dd>Under-5s with parents/carers</dd></div>
+        <div><dt>When</dt><dd>Mon–Wed, 9:30am</dd></div>
+        <div><dt>How to join</dt><dd>Drop in</dd></div>
+        <div><dt>Where</dt><dd>Community Wellbeing Hub, 12 Example Street</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn primary" href="contact.html">Ask us about this →</a>
+        <button class="btn ghost" data-close>Keep exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dive" id="svc-6" role="dialog" aria-modal="true" aria-labelledby="svc-6-title" style="--c: #b23a4b;" hidden>
+    <div class="dive-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="dive-content">
+      <button class="dive-close" data-close aria-label="Close and go back">← Back</button>
+      <span class="dive-icon" aria-hidden="true">🪺</span>
+      <span class="tag">Family</span>
+      <h2 id="svc-6-title">Young Carers Club</h2>
+      <p class="sr">Fun and a break for young people who care.</p>
+      <p class="dive-long">If you help look after someone at home, this club is for you. Games, trips and time to just be yourself, with people who understand.</p>
+      <dl class="facts">
+        <div><dt>Who it's for</dt><dd>Ages 8–17</dd></div>
+        <div><dt>When</dt><dd>Thursdays after school</dd></div>
+        <div><dt>How to join</dt><dd>Self-refer or ask a teacher</dd></div>
+        <div><dt>Where</dt><dd>Community Wellbeing Hub, 12 Example Street</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn primary" href="contact.html">Ask us about this →</a>
+        <button class="btn ghost" data-close>Keep exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dive" id="svc-7" role="dialog" aria-modal="true" aria-labelledby="svc-7-title" style="--c: #a35d12;" hidden>
+    <div class="dive-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="dive-content">
+      <button class="dive-close" data-close aria-label="Close and go back">← Back</button>
+      <span class="dive-icon" aria-hidden="true">🏡</span>
+      <span class="tag">Money &amp; home</span>
+      <h2 id="svc-7-title">Money &amp; benefits advice</h2>
+      <p class="sr">One-to-one help with bills, debt and benefits.</p>
+      <p class="dive-long">Trained advisers can check you are getting every benefit you are entitled to, help with debt and energy bills, and fill in forms with you. Confidential and judgement-free.</p>
+      <dl class="facts">
+        <div><dt>Who it's for</dt><dd>All residents</dd></div>
+        <div><dt>When</dt><dd>Tue &amp; Fri</dd></div>
+        <div><dt>How to join</dt><dd>Book an appointment</dd></div>
+        <div><dt>Where</dt><dd>Community Wellbeing Hub, 12 Example Street</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn primary" href="contact.html">Ask us about this →</a>
+        <button class="btn ghost" data-close>Keep exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dive" id="svc-8" role="dialog" aria-modal="true" aria-labelledby="svc-8-title" style="--c: #a35d12;" hidden>
+    <div class="dive-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="dive-content">
+      <button class="dive-close" data-close aria-label="Close and go back">← Back</button>
+      <span class="dive-icon dive-photo" aria-hidden="true">🏡<img src="photos/digital-skills.jpg" alt="" /></span>
+      <span class="tag">Money &amp; home</span>
+      <h2 id="svc-8-title">Digital Skills Café</h2>
+      <p class="sr">Learn to use phones, email and the NHS app.</p>
+      <p class="dive-long">Patient volunteers help you at your own pace: video-calling family, booking GP appointments online, staying safe from scams. Tablets are available to borrow.</p>
+      <dl class="facts">
+        <div><dt>Who it's for</dt><dd>Anyone wanting to get online</dd></div>
+        <div><dt>When</dt><dd>Thursdays, 2pm</dd></div>
+        <div><dt>How to join</dt><dd>Drop in, bring your device</dd></div>
+        <div><dt>Where</dt><dd>Community Wellbeing Hub, 12 Example Street</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn primary" href="contact.html">Ask us about this →</a>
+        <button class="btn ghost" data-close>Keep exploring</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

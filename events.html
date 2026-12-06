@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Events | WellBeingHub</title>
+  <meta name="description" content="WellBeingHub: free local support for mind, body and family." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body data-sky="0.45">
+  <div id="cwh-header">
+    <a href="index.html" class="cwh-logo-link">
+      <img class="cwh-icon" src="logo.jpg" alt="Community Wellbeing Hub" width="110" height="110" />
+    </a>
+  </div>
+
+  <!-- Everything below fades in once the welcome screen has finished -->
+  <div id="page">
+  <div id="ripples" aria-hidden="true"></div>
+  <div class="progress" id="progress-bar" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <!-- ============ HEADER AND NAVIGATION ============ -->
+  <header class="site">
+    <!--
+      From Uiverse.io by Pradeepsaranbishnoi - https://uiverse.io/Pradeepsaranbishnoi/heavy-dragonfly-92
+      MIT License, Copyright (c) Pradeepsaranbishnoi (Pradeep Saran)
+    -->
+    <nav aria-label="Main" class="dnav">
+      <div class="nav-tabs" style="--active: 2;">
+        <a class="nav-tab" href="index.html">Home</a>
+        <a class="nav-tab" href="services.html">Services</a>
+        <a class="nav-tab" href="events.html" aria-current="page">Events</a>
+        <a class="nav-tab" href="stories.html">Stories</a>
+        <a class="nav-tab" href="contact.html">Contact</a>
+        <span class="nav-tab-glider" aria-hidden="true"></span>
+      </div>
+    </nav>
+    <div class="tools">
+      <button class="pill-btn" id="big-text" aria-pressed="false"><span aria-hidden="true">A+</span> <span class="lbl">Bigger text</span></button>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <nav id="mnav" class="mnav" aria-label="Mobile" aria-hidden="true" inert>
+    <a href="index.html" style="--i: 0;"><small>01</small>Home</a>
+    <a href="services.html" style="--i: 1;"><small>02</small>Services</a>
+    <a href="events.html" aria-current="page" style="--i: 2;"><small>03</small>Events</a>
+    <a href="stories.html" style="--i: 3;"><small>04</small>Stories</a>
+    <a href="contact.html" style="--i: 4;"><small>05</small>Contact</a>
+    <p class="mnav-call">Prefer to talk? <strong>000 0000 0000</strong></p>
+  </nav>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============ 02 EVENTS ============ -->
+    <section class="world" id="gather" data-world data-accent="#a35d12" aria-labelledby="h-ev">
+      <div class="world-inner">
+        <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> 02 · Events &amp; workshops</p>
+        <h2 id="h-ev" tabindex="-1">Gather <em>together</em></h2>
+        <p class="lead">Free sessions at the hub. Pick one that suits you and book your place in a minute.</p>
+
+        <div class="ev-grid">
+          <article class="ev-card2 pop" data-date="2026-12-06" data-spaces="8" style="--i: 0; --c: #3c6a8a;">
+            <img class="ev-photo" src="photos/calm-minds.jpg" alt="" loading="lazy" />
+            <div class="ev-body">
+              <span class="tag">Mind</span>
+              <h3 class="ev-title">Mindfulness for beginners</h3>
+              <p><strong>Date:</strong> <span class="ev-date-text">Sunday 6 December 2026</span>, then every 2 weeks</p>
+              <p><strong>Time:</strong> <span class="ev-time">6:00pm – 7:30pm</span></p>
+              <p><strong>Location:</strong> <span class="ev-place">Room 2</span></p>
+              <p class="ev-desc">A gentle introduction to mindfulness: simple breathing and grounding exercises to help you slow down and manage stress.</p>
+              <p class="ev-places" data-places>8 places left</p>
+              <button class="btn primary small" aria-haspopup="dialog" aria-label="Book Mindfulness for beginners">Book Now</button>
+            </div>
+          </article>
+          <article class="ev-card2 pop" data-date="2026-12-07" data-spaces="20" style="--i: 1; --c: #2f7a45;">
+            <img class="ev-photo" src="photos/sunrise-walk.png" alt="A group of older people walking together down a sunny tree-lined street" loading="lazy" />
+            <div class="ev-body">
+              <span class="tag">Body</span>
+              <h3 class="ev-title">Sunrise walk in the park</h3>
+              <p><strong>Date:</strong> <span class="ev-date-text">Monday 7 December 2026</span>, then every 2 weeks</p>
+              <p><strong>Time:</strong> <span class="ev-time">8:30am – 9:30am</span></p>
+              <p><strong>Location:</strong> <span class="ev-place">Park gates</span></p>
+              <p class="ev-desc">Start the day with an easy-paced group walk around Parsloes Park. Fresh air, good company and no fitness level needed.</p>
+              <p class="ev-places" data-places>20 places left</p>
+              <button class="btn primary small" aria-haspopup="dialog" aria-label="Book Sunrise walk in the park">Book Now</button>
+            </div>
+          </article>
+          <article class="ev-card2 pop" data-date="2026-12-08" data-spaces="4" style="--i: 2; --c: #b23a4b;">
+            <img class="ev-photo" src="photos/family-cooking.png" alt="A smiling girl and her parents making biscuits together in the kitchen" loading="lazy" />
+            <div class="ev-body">
+              <span class="tag">Family</span>
+              <h3 class="ev-title">Family cooking on a budget</h3>
+              <p><strong>Date:</strong> <span class="ev-date-text">Tuesday 8 December 2026</span>, then every 2 weeks</p>
+              <p><strong>Time:</strong> <span class="ev-time">4:00pm – 5:30pm</span></p>
+              <p><strong>Location:</strong> <span class="ev-place">Hub kitchen</span></p>
+              <p class="ev-desc">Cook a healthy family meal together and pick up money-saving tips for shopping and planning the week&#39;s food.</p>
+              <p class="ev-places few" data-places>4 places left</p>
+              <button class="btn primary small" aria-haspopup="dialog" aria-label="Book Family cooking on a budget">Book Now</button>
+            </div>
+          </article>
+          <article class="ev-card2 pop" data-date="2026-12-09" data-spaces="10" style="--i: 3; --c: #a35d12;">
+            <img class="ev-photo" src="photos/nhs-app-help.png" alt="A person holding a smartphone showing a wellness app" loading="lazy" />
+            <div class="ev-body">
+              <span class="tag">Money &amp; home</span>
+              <h3 class="ev-title">NHS app help session</h3>
+              <p><strong>Date:</strong> <span class="ev-date-text">Wednesday 9 December 2026</span>, then every 2 weeks</p>
+              <p><strong>Time:</strong> <span class="ev-time">2:00pm – 3:30pm</span></p>
+              <p><strong>Location:</strong> <span class="ev-place">Hub café</span></p>
+              <p class="ev-desc">Bring your phone or tablet and get help to order repeat prescriptions, book GP appointments and see your health records.</p>
+              <p class="ev-places" data-places>10 places left</p>
+              <button class="btn primary small" aria-haspopup="dialog" aria-label="Book NHS app help session">Book Now</button>
+            </div>
+          </article>
+          <article class="ev-card2 pop" data-date="2026-12-11" data-spaces="12" style="--i: 4; --c: #2f7a45;">
+            <img class="ev-photo" src="photos/chair-yoga.png" alt="A group of older women doing seated stretches on chairs, led by an instructor" loading="lazy" />
+            <div class="ev-body">
+              <span class="tag">Body</span>
+              <h3 class="ev-title">Chair yoga</h3>
+              <p><strong>Date:</strong> <span class="ev-date-text">Friday 11 December 2026</span>, then every 2 weeks</p>
+              <p><strong>Time:</strong> <span class="ev-time">11:00am – 12:00pm</span></p>
+              <p><strong>Location:</strong> <span class="ev-place">Main hall</span></p>
+              <p class="ev-desc">Seated yoga to ease stiff joints, improve balance and help you relax. Suitable for all ages and abilities.</p>
+              <p class="ev-places" data-places>12 places left</p>
+              <button class="btn primary small" aria-haspopup="dialog" aria-label="Book Chair yoga">Book Now</button>
+            </div>
+          </article>
+          <article class="ev-card2 pop" data-date="2026-12-13" data-spaces="3" style="--i: 5; --c: #3c6a8a;">
+            <img class="ev-photo" src="photos/coping-with-stress.png" alt="People chatting over hot drinks at a relaxed support group, two men talking in the front" loading="lazy" />
+            <div class="ev-body">
+              <span class="tag">Mind</span>
+              <h3 class="ev-title">Coping with stress</h3>
+              <p><strong>Date:</strong> <span class="ev-date-text">Sunday 13 December 2026</span>, then every 2 weeks</p>
+              <p><strong>Time:</strong> <span class="ev-time">6:30pm – 8:00pm</span></p>
+              <p><strong>Location:</strong> <span class="ev-place">Room 2</span></p>
+              <p class="ev-desc">A small, friendly group where you learn practical ways to handle pressure, worry and sleepless nights.</p>
+              <p class="ev-places few" data-places>3 places left</p>
+              <button class="btn primary small" aria-haspopup="dialog" aria-label="Book Coping with stress">Book Now</button>
+            </div>
+          </article>
+          <article class="ev-card2 pop" data-date="2026-12-14" data-spaces="6" style="--i: 6; --c: #b23a4b;">
+            <img class="ev-photo" src="photos/toddler-music.png" alt="A mum and two young children dancing together in their living room" loading="lazy" />
+            <div class="ev-body">
+              <span class="tag">Family</span>
+              <h3 class="ev-title">Toddler music &amp; movement</h3>
+              <p><strong>Date:</strong> <span class="ev-date-text">Monday 14 December 2026</span>, then every 2 weeks</p>
+              <p><strong>Time:</strong> <span class="ev-time">10:00am – 11:00am</span></p>
+              <p><strong>Location:</strong> <span class="ev-place">Main hall</span></p>
+              <p class="ev-desc">Songs, rhymes, instruments and dancing for under-5s, with time for parents and carers to chat over a cuppa.</p>
+              <p class="ev-places" data-places>6 places left</p>
+              <button class="btn primary small" aria-haspopup="dialog" aria-label="Book Toddler music &amp; movement">Book Now</button>
+            </div>
+          </article>
+          <article class="ev-card2 pop" data-date="2026-12-16" data-spaces="15" style="--i: 7; --c: #a35d12;">
+            <img class="ev-photo" src="photos/cutting-energy-bills.png" alt="An older man at a table looking through paper bills, with a laptop beside him" loading="lazy" style="object-position: center top;" />
+            <div class="ev-body">
+              <span class="tag">Money &amp; home</span>
+              <h3 class="ev-title">Cutting energy bills</h3>
+              <p><strong>Date:</strong> <span class="ev-date-text">Wednesday 16 December 2026</span>, then every 2 weeks</p>
+              <p><strong>Time:</strong> <span class="ev-time">1:00pm – 2:00pm</span></p>
+              <p><strong>Location:</strong> <span class="ev-place">Room 1</span></p>
+              <p class="ev-desc">Friendly advisers explain tariffs, grants and simple changes that can lower your gas and electricity costs.</p>
+              <p class="ev-places" data-places>15 places left</p>
+              <button class="btn primary small" aria-haspopup="dialog" aria-label="Book Cutting energy bills">Book Now</button>
+            </div>
+          </article>
+          <article class="ev-card2 pop" data-date="2026-12-18" data-spaces="9" style="--i: 8; --c: #3c6a8a;">
+            <img class="ev-photo" src="photos/mens-circle.png" alt="Men sitting in a support circle, one smiling as he listens and another deep in thought" loading="lazy" />
+            <div class="ev-body">
+              <span class="tag">Mind</span>
+              <h3 class="ev-title">Men&#39;s mental health circle</h3>
+              <p><strong>Date:</strong> <span class="ev-date-text">Friday 18 December 2026</span>, then every 2 weeks</p>
+              <p><strong>Time:</strong> <span class="ev-time">7:00pm – 8:30pm</span></p>
+              <p><strong>Location:</strong> <span class="ev-place">Room 2</span></p>
+              <p class="ev-desc">A relaxed, confidential space for men to talk openly, share experiences and support each other.</p>
+              <p class="ev-places" data-places>9 places left</p>
+              <button class="btn primary small" aria-haspopup="dialog" aria-label="Book Men&#39;s mental health circle">Book Now</button>
+            </div>
+          </article>
+        </div>
+        <p id="ev-full-text" hidden>Fully booked: call us for the waiting list</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-foot">
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <img src="logo.jpg" alt="Community Wellbeing Hub" width="72" height="72" />
+        <p>Free local support for your mind, your body and your family.</p>
+      </div>
+      <nav class="foot-col" aria-label="Footer">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="stories.html">Stories</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="foot-col">
+        <h3>Visit us</h3>
+        <p>London<br />Dagenham RM10 7BN</p>
+        <p>Mon–Fri 9am–6pm<br />Sat 10am–2pm</p>
+      </div>
+      <div class="foot-col">
+        <h3>Get in touch</h3>
+        <p><a href="tel:02000000000">000 0000 0000</a><br /><a href="communitywellbeinghub@co.uk">communitywellbeinghub@co.uk</a></p>
+      </div>
+      <p class="foot-urgent"><strong>Need help right now?</strong> Call 999 in an emergency, NHS 111 (option 2) for urgent mental health support, or text SHOUT to 85258.</p>
+      
+  </footer>
+  </div><!-- end of #page -->
+
+  <!-- ============ BOOKING FORM (opens when a "Book" button is clicked) ============ -->
+  <div class="portal" id="booking" role="dialog" aria-modal="true" aria-labelledby="bk-title" hidden>
+    <div class="portal-panel">
+      <button class="dive-close" data-close aria-label="Close booking">✕</button>
+
+      <div id="bk-form">
+        <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> Booking · <span data-bk="cat"></span></p>
+        <h2 id="bk-title" data-bk="title"></h2>
+        <p class="bk-when" data-bk="when"></p>
+        <ol class="bk-steps" aria-label="Progress">
+          <li><span aria-hidden="true">1</span>Your details</li>
+          <li><span aria-hidden="true">2</span>Access needs</li>
+          <li><span aria-hidden="true">3</span>Check &amp; confirm</li>
+        </ol>
+
+        <div class="pane" data-step="0">
+          <div class="f">
+            <label for="bName">Full name</label>
+            <input id="bName" autocomplete="name" />
+            <p class="err" id="e-name" hidden>Enter your full name</p>
+          </div>
+          <div class="row">
+            <div class="f">
+              <label for="bEmail">Email</label>
+              <input id="bEmail" type="email" autocomplete="email" />
+              <p class="err" id="e-email" hidden>Enter an email like name@example.com</p>
+            </div>
+            <div class="f">
+              <label for="bPeople">How many people?</label>
+              <select id="bPeople">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane" data-step="1" hidden>
+          <fieldset>
+            <legend>Anything we should get ready for you? <span class="hint">(optional)</span></legend>
+            <div class="need-grid">
+              <label class="need"><input type="checkbox" value="Step-free access" /> Step-free access</label>
+              <label class="need"><input type="checkbox" value="Hearing loop" /> Hearing loop</label>
+              <label class="need"><input type="checkbox" value="Interpreter" /> Interpreter</label>
+              <label class="need"><input type="checkbox" value="Bringing a carer" /> Bringing a carer</label>
+              <label class="need"><input type="checkbox" value="Large print" /> Large print</label>
+              <label class="need"><input type="checkbox" value="Quiet space" /> Quiet space</label>
+            </div>
+          </fieldset>
+          <div class="f bk-notes">
+            <label for="bNotes">Anything else we should know? <span class="hint">(optional)</span></label>
+            <textarea id="bNotes" rows="3" placeholder="For example: I use a wheelchair, or this is my first time."></textarea>
+          </div>
+        </div>
+
+        <div class="pane" data-step="2" hidden>
+          <dl class="summary">
+            <div><dt>Name</dt><dd data-sum="name"></dd></div>
+            <div><dt>Email</dt><dd data-sum="email"></dd></div>
+            <div><dt>People</dt><dd data-sum="people"></dd></div>
+            <div><dt>Access needs</dt><dd data-sum="needs"></dd></div>
+            <div><dt>Anything else</dt><dd data-sum="notes"></dd></div>
+          </dl>
+          <p hidden id="no-needs-text">None</p>
+          <label class="check"><input id="bOk" type="checkbox" /> I agree the hub can store my details to manage this booking.</label>
+          <p class="err" id="e-ok" hidden>Please tick the box to continue</p>
+        </div>
+
+        <div class="bk-nav">
+          <button class="btn ghost small" id="bk-back" style="visibility: hidden;">← Back</button>
+          <button class="btn primary small" id="bk-next"><span id="bk-next-continue">Continue →</span><span id="bk-next-confirm" hidden>Confirm booking</span></button>
+        </div>
+      </div>
+
+      <div class="bk-done" id="bk-done" role="status" hidden>
+        <div class="burst" aria-hidden="true"><i style="--i: 0;"></i><i style="--i: 1;"></i><i style="--i: 2;"></i><i style="--i: 3;"></i><i style="--i: 4;"></i><i style="--i: 5;"></i><i style="--i: 6;"></i><i style="--i: 7;"></i><i style="--i: 8;"></i><i style="--i: 9;"></i></div>
+        <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+          <circle cx="48" cy="48" r="46" fill="none" stroke="var(--c)" stroke-width="3"></circle>
+          <path class="tick" d="M28 49l13 13 27-29" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <h2 id="bk-done-title" tabindex="-1">You're in!</h2>
+        <p>See you at <strong data-bk="title"></strong> on <span data-bk="date"></span>, <span data-bk="time"></span>.<br />In the real site, confirmation would go to <span data-bk="email"></span>.</p>
+        <p class="hint">Booking reference <strong data-bk="ref"></strong></p>
+        <button class="btn primary" data-close>Back to events</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
