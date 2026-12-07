@@ -4199,3 +4199,224 @@ html.welcome-open #page {
 .ev-body .ev-places + .btn {
   margin-top: 0.9rem;
 }
+
+/* ---- Page-to-page menu: the tab for the page you're on is highlighted ---- */
+a.nav-tab {
+  text-decoration: none;
+}
+.nav-tab[aria-current="page"] {
+  color: var(--brand-blue);
+  font-weight: 600;
+}
+.nav-tab:hover {
+  color: var(--brand-blue);
+}
+.nav-tab:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.mnav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---- Home: Support in one place ---- */
+.why-box {
+  margin-top: 1.6rem;
+  max-width: 760px;
+  padding: clamp(1.2rem, 3vw, 1.8rem) clamp(1.2rem, 3vw, 2rem);
+  border-radius: 24px;
+  background: rgba(255, 252, 245, 0.82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 16px 34px -24px rgba(20, 40, 70, 0.5);
+}
+.why-box h3 {
+  margin: 0 0 0.7rem;
+  font-size: 1.35rem;
+}
+.why-box ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.55rem;
+  color: #33403a;
+  line-height: 1.5;
+}
+.area-h {
+  display: inline-block;
+  margin: 2.4rem 0 0;
+  padding: 0.25rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(255, 252, 245, 0.88);
+  font-size: 1.45rem;
+}
+.area-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 1.4rem;
+  margin-top: 1.2rem;
+}
+.area-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid rgba(31, 43, 36, 0.1);
+  box-shadow: 0 14px 30px -22px rgba(20, 40, 70, 0.55);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s;
+}
+.area-card:hover,
+.area-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 40px -24px rgba(20, 40, 70, 0.6);
+}
+.area-card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.area-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 1rem 1.2rem 1.3rem;
+}
+.area-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.area-text {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.area-link {
+  margin-top: 0.3rem;
+  font-weight: 600;
+  color: var(--c);
+}
+
+/* ---- Booking: "Anything else?" box ---- */
+.bk-notes {
+  margin-top: 1rem;
+}
+.bk-notes textarea {
+  width: 100%;
+  min-height: 5rem;
+  font: inherit;
+}
+
+/* ---- Whole photo shown, with a soft blurred copy filling any gaps ----
+   Used when a photo's shape doesn't match its box (e.g. Chair-based exercise). */
+.svc-photo img.photo-fill,
+.dive-photo img.photo-fill {
+  object-fit: cover;
+  filter: blur(10px) brightness(0.9);
+  transform: scale(1.15); /* hides the soft blurred edges */
+}
+
+/* ---- Topic button with a small round photo instead of an icon (e.g. Family) ---- */
+.chip-photo {
+  display: inline-block;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  object-fit: cover;
+  vertical-align: -0.45em;
+  border: 1.5px solid #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+/* ---- Services: "All services at a glance" list under the card ring ---- */
+.svc-list-wrap {
+  margin-top: 2.5rem;
+}
+.svc-list-h {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(255, 252, 245, 0.88);
+  font-size: 1.45rem;
+}
+.svc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+  gap: 1rem;
+}
+.svc-item {
+  display: grid;
+  grid-template-columns: 112px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid rgba(31, 43, 36, 0.1);
+  border-left: 5px solid var(--c);
+  box-shadow: 0 12px 26px -22px rgba(20, 40, 70, 0.55);
+}
+.svc-item-photo {
+  width: 112px;
+  height: 84px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.svc-item-body h4 {
+  margin: 0.3rem 0 0.1rem;
+  font-family: var(--body);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+.svc-item-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.svc-item-body .svc-item-when {
+  font-weight: 600;
+  color: var(--ink);
+}
+.svc-item-more {
+  align-self: center;
+  min-height: 44px;
+  padding: 0.4em 1em;
+  border-radius: 999px;
+  border: 1.5px solid var(--c);
+  background: #fff;
+  color: var(--c);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.svc-item-more:hover,
+.svc-item-more:focus-visible {
+  background: var(--c);
+  color: #fff;
+}
+/* phones: photo and text side by side, button underneath */
+@media (max-width: 520px) {
+  .svc-item {
+    grid-template-columns: 84px 1fr;
+  }
+  .svc-item-photo {
+    width: 84px;
+    height: 70px;
+  }
+  .svc-item-more {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}

@@ -95,26 +95,7 @@ $$(".btn.primary, .btn.ghost").forEach(function (btn) {
 });
 
 
-/* ---------- Scrolling to a section ---------- */
-function goTo(id) {
-  var section = document.getElementById(id);
-  if (!section) return;
-  section.scrollIntoView({ behavior: still ? "auto" : "smooth" });
-  later(function () {
-    var heading = section.querySelector("h1, h2");
-    if (heading) heading.focus({ preventScroll: true });
-  }, 800);
-}
-
-$$("[data-goto]").forEach(function (el) {
-  el.addEventListener("click", function (e) {
-    e.preventDefault();
-    goTo(el.dataset.goto);
-  });
-});
-
-
-/* ---------- Bigger text button (remembered between visits) ---------- */
+/* ---------- Bigger text button (remembered between visits and pages) ---------- */
 var bigBtn = $("#big-text");
 function setBig(on) {
   html.classList.toggle("big", on);
@@ -142,48 +123,28 @@ function setMenu(open) {
   if (open) later(function () { $("a", mnav).focus(); }, 350);
 }
 burger.addEventListener("click", function () { setMenu(!menuOpen); });
-
-/* Links to a section (mobile menu, footer) scroll smoothly instead of jumping */
-$$('a[href^="#"]').forEach(function (link) {
-  var section = document.getElementById(link.getAttribute("href").slice(1));
-  if (!section || !section.hasAttribute("data-world")) return;
-  link.addEventListener("click", function (e) {
-    e.preventDefault();
-    if (menuOpen) setMenu(false);
-    goTo(section.id);
-  });
+window.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && menuOpen) { setMenu(false); burger.focus(); }
 });
 
 
-/* ---------- Header, nav tabs, accent colour and fade-in as you scroll ---------- */
+/* ---------- Page colour, header shadow and fade-in ---------- */
 var header = $("header.site");
 var worlds = $$("[data-world]");
-var tabs = $(".nav-tabs");
-var tabInputs = $$(".nav-tab-input");
-
-function setActive(i) {
-  tabs.classList.toggle("nav-tabs-idle", i === 0);
-  tabs.style.setProperty("--active", Math.max(0, i - 1));
-  tabInputs.forEach(function (radio, k) { radio.checked = k === i - 1; });
-  html.style.setProperty("--accent", worlds[i].dataset.accent);
-}
-setActive(0);
+if (worlds.length) html.style.setProperty("--accent", worlds[0].dataset.accent);
 
 if ("IntersectionObserver" in window) {
-  var activeWatch = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) { if (en.isIntersecting) setActive(worlds.indexOf(en.target)); });
-  }, { rootMargin: "-45% 0px -45% 0px" });
   var enterWatch = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       if (en.isIntersecting) { en.target.classList.add("entered"); enterWatch.unobserve(en.target); }
     });
   }, { threshold: 0.12 });
-  worlds.forEach(function (w) { activeWatch.observe(w); enterWatch.observe(w); });
+  worlds.forEach(function (w) { enterWatch.observe(w); });
 } else {
   worlds.forEach(function (w) { w.classList.add("entered"); });
 }
 
-/* Progress bar along the top */
+/* Progress bar along the top (how far down this page you are) */
 var bar = $("#progress-bar");
 var maxScroll = 1, progress = 0, shown = 0;
 function measure() { maxScroll = Math.max(1, html.scrollHeight - window.innerHeight); }
@@ -213,203 +174,7 @@ window.addEventListener("pointerdown", function (e) {
   setTimeout(function () { dot.remove(); }, 700);
 }, { passive: true });
 
-
-/* ---------- 01 Services: search, topic chips and the turning ring ---------- */
-var ring = $("#svc-ring");
-var cards = $$(".svc-ring-card", ring);
-var search = $("#q");
-var chips = $$(".chip");
-var topic = "all";
-var spin = { rot: 0, target: null, hold: false, manual: 0 };
-var shownCards = cards.slice();
-var morphTimer;
-
-function filterServices() {
-  var word = search.value.trim().toLowerCase();
-  shownCards = cards.filter(function (card) {
-    var details = document.getElementById(card.dataset.svc);
-    var text = (card.textContent + " " + details.textContent).toLowerCase();
-    return (topic === "all" || card.dataset.cat === topic) && (!word || text.indexOf(word) >= 0);
-  });
-  cards.forEach(function (card, q) {
-    var k = shownCards.indexOf(card), on = k >= 0;
-    card.classList.toggle("is-out", !on);
-    card.tabIndex = on ? 0 : -1;
-    card.setAttribute("aria-hidden", !on);
-    card.style.setProperty("--i", on ? k : q);
-  });
-  var n = shownCards.length;
-  ring.style.setProperty("--n", Math.max(1, n));
-  ring.style.setProperty("--rf", n > 1 ? 1 / Math.tan(Math.PI / n) : 0);
-  $("#svc-count").textContent = n;
-  $(".svc-turn").hidden = n < 2;
-  $("#svc-empty-word").textContent = search.value;
-  $("#svc-empty").hidden = n > 0;
-
-  /* swing the ring back to the front while the cards rearrange */
-  ring.classList.add("is-morphing");
-  spin.hold = false;
-  spin.target = Math.round(spin.rot / 360) * 360;
-  spin.manual = performance.now() + 2500;
-  clearTimeout(morphTimer);
-  morphTimer = setTimeout(function () { ring.classList.remove("is-morphing"); }, 1100);
-}
-
-search.addEventListener("input", filterServices);
-chips.forEach(function (chip) {
-  chip.addEventListener("click", function () {
-    topic = chip.dataset.cat;
-    chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip); });
-    filterServices();
-  });
-});
-
-function turn(dir) {
-  var n = shownCards.length;
-  if (n < 2) return;
-  var step = 360 / n;
-  var from = spin.target !== null ? spin.target : Math.round(spin.rot / step) * step;
-  spin.manual = performance.now() + 4000;
-  spin.target = from + dir * step;
-}
-$$("[data-turn]").forEach(function (btn) {
-  btn.addEventListener("click", function () { turn(+btn.dataset.turn); });
-});
-$(".svc-stage").addEventListener("keydown", function (e) {
-  if (e.key === "ArrowLeft") { e.preventDefault(); turn(-1); }
-  else if (e.key === "ArrowRight") { e.preventDefault(); turn(1); }
-});
-
-/* the ring turns slowly by itself, and pauses while you point at a card */
-var ringVisible = true, lastTime = performance.now(), lastRot = null;
-if ("IntersectionObserver" in window) {
-  new IntersectionObserver(function (entries) { ringVisible = entries[0].isIntersecting; }).observe(ring);
-}
-(function spinRing(now) {
-  var dt = Math.min(0.05, (now - lastTime) / 1000 || 0);
-  lastTime = now;
-  if (ringVisible && !document.hidden) {
-    if (spin.target !== null) {
-      spin.rot += (spin.target - spin.rot) * Math.min(1, dt * 6);
-      if (Math.abs(spin.target - spin.rot) < 0.05) { spin.rot = spin.target; spin.target = null; }
-    } else if (!spin.hold && now > spin.manual && !still) {
-      spin.rot += 12 * dt;
-    }
-    if (spin.rot !== lastRot) {
-      ring.style.setProperty("--rot", spin.rot.toFixed(2) + "deg");
-      lastRot = spin.rot;
-    }
-  }
-  requestAnimationFrame(spinRing);
-})(performance.now());
-
-cards.forEach(function (card) {
-  card.addEventListener("mouseenter", function () { spin.hold = true; });
-  card.addEventListener("mouseleave", function () { spin.hold = false; });
-  card.addEventListener("focus", function () { spin.hold = true; });
-  card.addEventListener("blur", function () { spin.hold = false; });
-  card.addEventListener("click", function () { openService(card); });
-});
-
-
-/* ---------- Service details pop-up (grows out of the card) ---------- */
-var openDive = null, diveOpener = null;
-
-function placeOver(box, el) {
-  var r = el.getBoundingClientRect();
-  box.style.top = r.top + "px";
-  box.style.left = r.left + "px";
-  box.style.width = r.width + "px";
-  box.style.height = r.height + "px";
-}
-function clearPlace(box) {
-  box.style.top = box.style.left = box.style.width = box.style.height = "";
-}
-
-function openService(card) {
-  var box = document.getElementById(card.dataset.svc);
-  openDive = box;
-  diveOpener = card;
-  placeOver(box, card);
-  box.hidden = false;
-  document.body.style.overflow = "hidden";
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () { clearPlace(box); box.classList.add("full"); });
-  });
-  later(function () { $(".dive-close", box).focus(); }, 500);
-}
-
-function closeService(instant) {
-  var box = openDive, card = diveOpener;
-  if (!box) return;
-  openDive = null;
-  function done() {
-    box.hidden = true;
-    clearPlace(box);
-    document.body.style.overflow = "";
-  }
-  if (instant) { box.classList.remove("full"); done(); return; }
-  placeOver(box, card);
-  box.classList.remove("full");
-  later(function () { done(); card.focus(); }, 550);
-}
-
-$$(".dive").forEach(function (box) {
-  $$("[data-close]", box).forEach(function (btn) {
-    btn.addEventListener("click", function () { closeService(false); });
-  });
-  $("[data-ask]", box).addEventListener("click", function () {
-    closeService(true);
-    setTimeout(function () { goTo("reach"); }, 450);
-  });
-});
-
-
-/* ---------- 02 Events: booking cards ---------- */
-var evCards = $$(".ev-card2");
-var DAY_MS = 864e5;
-function parseDate(s) { var p = s.split("-"); return new Date(+p[0], p[1] - 1, +p[2]); }
-var today = new Date(); today.setHours(0, 0, 0, 0);
-
-/* if a photo file is missing, swap the broken image for the coloured panel */
-$$("img.ev-photo").forEach(function (img) {
-  img.addEventListener("error", function () {
-    var panel = document.createElement("div");
-    panel.className = "ev-photo ev-photo-empty";
-    panel.setAttribute("aria-hidden", "true");
-    img.replaceWith(panel);
-  });
-});
-
-/* little number on the Events tab: sessions in the next 7 days */
-var soon = evCards.filter(function (ev) {
-  var d = parseDate(ev.dataset.date);
-  return d >= today && d - today < 7 * DAY_MS;
-}).length;
-if (soon > 0) {
-  var badge = $(".nav-tab-badge"), badgeText = badge.nextElementSibling;
-  badge.textContent = soon;
-  badgeText.textContent = ", " + soon + " events this week";
-  badge.hidden = badgeText.hidden = false;
-}
-
-
-/* ---------- Booking pop-up ---------- */
-var portal = $("#booking");
-var bkForm = $("#bk-form");
-var bkDone = $("#bk-done");
-var bkSteps = $$(".bk-steps li", portal);
-var panes = $$(".pane", portal);
-var bk = { ev: null, opener: null, step: 0, open: false };
-
-evCards.forEach(function (ev) {
-  ev.dataset.left = ev.dataset.spaces;
-  $("button", ev).addEventListener("click", function (e) { openBooking(ev, e.currentTarget); });
-});
-
-function setText(name, value) {
-  $$('[data-bk="' + name + '"]', portal).forEach(function (el) { el.textContent = value; });
-}
+/* Show or hide a form error message */
 function showError(input, errorId, on) {
   $("#" + errorId).hidden = !on;
   input.setAttribute("aria-invalid", on);
@@ -417,162 +182,372 @@ function showError(input, errorId, on) {
   else input.removeAttribute("aria-describedby");
 }
 
-function openBooking(ev, opener) {
-  bk.ev = ev;
-  bk.opener = opener;
-  bk.open = true;
-  portal.style.setProperty("--c", ev.style.getPropertyValue("--c"));
-  setText("cat", $(".tag", ev).textContent);
-  var date = $(".ev-date-text", ev).textContent;
-  var time = $(".ev-time", ev).textContent;
-  setText("title", $(".ev-title", ev).textContent);
-  setText("when", date + " · " + time + " · " + $(".ev-place", ev).textContent);
-  setText("date", date);
-  setText("time", time);
 
-  /* start with an empty form */
-  $("#bName").value = "";
-  $("#bEmail").value = "";
-  $("#bPeople").value = "1";
-  $("#bOk").checked = false;
-  $$(".need input", portal).forEach(function (box) { box.checked = false; box.parentNode.classList.remove("on"); });
-  showError($("#bName"), "e-name", false);
-  showError($("#bEmail"), "e-email", false);
-  showError($("#bOk"), "e-ok", false);
-  bkForm.hidden = false;
-  bkDone.hidden = true;
-  setStep(0, 1);
+/* ==========================================================
+   SERVICES PAGE: search, topic chips, turning ring, details pop-up
+   ========================================================== */
+(function () {
+  var ring = $("#svc-ring");
+  if (!ring) return; /* not on the Services page */
 
-  portal.hidden = false;
-  document.body.style.overflow = "hidden";
-  requestAnimationFrame(function () { requestAnimationFrame(function () { portal.classList.add("open"); }); });
-  setTimeout(function () { $("#bName").focus(); }, still ? 30 : 650);
-}
+  var cards = $$(".svc-ring-card", ring);
+  var search = $("#q");
+  var chips = $$(".chip");
+  var topic = "all";
+  var spin = { rot: 0, target: null, hold: false, manual: 0 };
+  var shownCards = cards.slice();
+  var morphTimer;
+  var listItems = $$(".svc-item"); /* the simple list under the ring */
 
-function closeBooking() {
-  if (!bk.open) return;
-  bk.open = false;
-  portal.classList.remove("open");
-  later(function () {
-    portal.hidden = true;
-    document.body.style.overflow = "";
-    if (bk.opener) bk.opener.focus();
-  }, 650);
-}
-$$("[data-close]", portal).forEach(function (btn) { btn.addEventListener("click", closeBooking); });
+  function filterServices() {
+    var word = search.value.trim().toLowerCase();
+    shownCards = cards.filter(function (card) {
+      var details = document.getElementById(card.dataset.svc);
+      var text = (card.textContent + " " + details.textContent).toLowerCase();
+      return (topic === "all" || card.dataset.cat === topic) && (!word || text.indexOf(word) >= 0);
+    });
+    cards.forEach(function (card, q) {
+      var k = shownCards.indexOf(card), on = k >= 0;
+      card.classList.toggle("is-out", !on);
+      card.tabIndex = on ? 0 : -1;
+      card.setAttribute("aria-hidden", !on);
+      card.style.setProperty("--i", on ? k : q);
+    });
+    /* the list shows the same services as the ring */
+    listItems.forEach(function (item) {
+      item.hidden = !shownCards.some(function (card) { return card.dataset.svc === item.dataset.svc; });
+    });
+    var n = shownCards.length;
+    ring.style.setProperty("--n", Math.max(1, n));
+    ring.style.setProperty("--rf", n > 1 ? 1 / Math.tan(Math.PI / n) : 0);
+    $("#svc-count").textContent = n;
+    $(".svc-turn").hidden = n < 2;
+    $("#svc-empty-word").textContent = search.value;
+    $("#svc-empty").hidden = n > 0;
 
-function setStep(step, dir) {
-  bk.step = step;
-  panes.forEach(function (pane, k) {
-    pane.hidden = k !== step;
-    pane.classList.remove("fwd", "back");
+    /* swing the ring back to the front while the cards rearrange */
+    ring.classList.add("is-morphing");
+    spin.hold = false;
+    spin.target = Math.round(spin.rot / 360) * 360;
+    spin.manual = performance.now() + 2500;
+    clearTimeout(morphTimer);
+    morphTimer = setTimeout(function () { ring.classList.remove("is-morphing"); }, 1100);
+  }
+
+  function chooseTopic(chip) {
+    topic = chip.dataset.cat;
+    chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip); });
+    filterServices();
+  }
+
+  search.addEventListener("input", filterServices);
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () { chooseTopic(chip); });
   });
-  void panes[step].offsetWidth;
-  panes[step].classList.add(dir > 0 ? "fwd" : "back");
-  bkSteps.forEach(function (li, k) {
-    li.className = k < step ? "done" : k === step ? "now" : "";
-    $("span", li).textContent = k < step ? "✓" : k + 1;
-    if (k === step) li.setAttribute("aria-current", "step");
-    else li.removeAttribute("aria-current");
+
+  /* services.html?topic=mental (from the cards on the home page) opens with that topic chosen */
+  var wanted = new URLSearchParams(window.location.search).get("topic");
+  var wantedChip = chips.filter(function (c) { return c.dataset.cat === wanted; })[0];
+  if (wantedChip) chooseTopic(wantedChip);
+
+  function turn(dir) {
+    var n = shownCards.length;
+    if (n < 2) return;
+    var step = 360 / n;
+    var from = spin.target !== null ? spin.target : Math.round(spin.rot / step) * step;
+    spin.manual = performance.now() + 4000;
+    spin.target = from + dir * step;
+  }
+  $$("[data-turn]").forEach(function (btn) {
+    btn.addEventListener("click", function () { turn(+btn.dataset.turn); });
   });
-  $("#bk-back").style.visibility = step ? "visible" : "hidden";
-  $("#bk-next-continue").hidden = step === 2;
-  $("#bk-next-confirm").hidden = step !== 2;
-}
+  $(".svc-stage").addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { e.preventDefault(); turn(-1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); turn(1); }
+  });
 
-$$(".need input", portal).forEach(function (box) {
-  box.addEventListener("change", function () { box.parentNode.classList.toggle("on", box.checked); });
-});
-$("#bName").addEventListener("input", function () { showError(this, "e-name", false); });
-$("#bEmail").addEventListener("input", function () { showError(this, "e-email", false); });
-$("#bOk").addEventListener("change", function () { showError(this, "e-ok", false); });
-$("#bk-back").addEventListener("click", function () { setStep(bk.step - 1, -1); });
+  /* the ring turns slowly by itself, and pauses while you point at a card */
+  var ringVisible = true, lastTime = performance.now(), lastRot = null;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) { ringVisible = entries[0].isIntersecting; }).observe(ring);
+  }
+  (function spinRing(now) {
+    var dt = Math.min(0.05, (now - lastTime) / 1000 || 0);
+    lastTime = now;
+    if (ringVisible && !document.hidden) {
+      if (spin.target !== null) {
+        spin.rot += (spin.target - spin.rot) * Math.min(1, dt * 6);
+        if (Math.abs(spin.target - spin.rot) < 0.05) { spin.rot = spin.target; spin.target = null; }
+      } else if (!spin.hold && now > spin.manual && !still) {
+        spin.rot += 12 * dt;
+      }
+      if (spin.rot !== lastRot) {
+        ring.style.setProperty("--rot", spin.rot.toFixed(2) + "deg");
+        lastRot = spin.rot;
+      }
+    }
+    requestAnimationFrame(spinRing);
+  })(performance.now());
 
-$("#bk-next").addEventListener("click", function () {
-  var name = $("#bName"), email = $("#bEmail"), ok = $("#bOk");
+  cards.forEach(function (card) {
+    card.addEventListener("mouseenter", function () { spin.hold = true; });
+    card.addEventListener("mouseleave", function () { spin.hold = false; });
+    card.addEventListener("focus", function () { spin.hold = true; });
+    card.addEventListener("blur", function () { spin.hold = false; });
+    card.addEventListener("click", function () { openService(card); });
+  });
 
-  if (bk.step === 0) {
-    var badName = name.value.trim().length < 2;
-    var badEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
-    showError(name, "e-name", badName);
-    showError(email, "e-email", badEmail);
-    if (badName) { name.focus(); return; }
-    if (badEmail) { email.focus(); return; }
+  /* "Read more" in the list opens the same details pop-up as the card */
+  $$(".svc-item-more").forEach(function (btn) {
+    btn.addEventListener("click", function () { openService(btn); });
+  });
+
+  /* Service details pop-up (grows out of the card) */
+  var openDive = null, diveOpener = null;
+
+  function placeOver(box, el) {
+    var r = el.getBoundingClientRect();
+    box.style.top = r.top + "px";
+    box.style.left = r.left + "px";
+    box.style.width = r.width + "px";
+    box.style.height = r.height + "px";
+  }
+  function clearPlace(box) {
+    box.style.top = box.style.left = box.style.width = box.style.height = "";
   }
 
-  if (bk.step === 2) {
-    if (!ok.checked) { showError(ok, "e-ok", true); ok.focus(); return; }
-    var people = +$("#bPeople").value;
-    updatePlaces(bk.ev, Math.max(0, +bk.ev.dataset.left - people));
-    setText("email", email.value.trim());
-    setText("ref", "WB-" + Math.random().toString(36).slice(2, 8).toUpperCase());
-    bkForm.hidden = true;
-    bkDone.hidden = false;
-    setTimeout(function () { $("#bk-done-title").focus(); }, 60);
-    return;
+  function openService(card) {
+    var box = document.getElementById(card.dataset.svc);
+    openDive = box;
+    diveOpener = card;
+    placeOver(box, card);
+    box.hidden = false;
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { clearPlace(box); box.classList.add("full"); });
+    });
+    later(function () { $(".dive-close", box).focus(); }, 500);
   }
 
-  if (bk.step === 1) {
-    var needs = $$(".need input:checked", portal).map(function (box) { return box.value; });
-    $('[data-sum="name"]').textContent = name.value;
-    $('[data-sum="email"]').textContent = email.value;
-    $('[data-sum="people"]').textContent = $("#bPeople").value;
-    $('[data-sum="needs"]').textContent = needs.join(", ") || $("#no-needs-text").textContent;
+  function closeService() {
+    var box = openDive, card = diveOpener;
+    if (!box) return;
+    openDive = null;
+    placeOver(box, card);
+    box.classList.remove("full");
+    later(function () {
+      box.hidden = true;
+      clearPlace(box);
+      document.body.style.overflow = "";
+      card.focus();
+    }, 550);
   }
-  setStep(bk.step + 1, 1);
-  setTimeout(function () {
-    var first = $(".pane:not([hidden]) input", portal);
-    if (first) first.focus();
-  }, 60);
-});
 
-function updatePlaces(ev, left) {
-  var total = +ev.dataset.spaces;
-  var line = $("[data-places]", ev);
-  ev.dataset.left = left;
-  line.textContent = left === 0 ? $("#ev-full-text").textContent : left + (left === 1 ? " place left" : " places left");
-  line.classList.toggle("few", left < 5);
-  $("button", ev).disabled = left === 0;
-}
+  $$(".dive").forEach(function (box) {
+    $$("[data-close]", box).forEach(function (btn) {
+      btn.addEventListener("click", closeService);
+    });
+  });
+
+  window.addEventListener("keydown", function (e) {
+    if (!openDive) return;
+    if (e.key === "Escape") closeService();
+    else if (e.key === "Tab") trapTab(e, openDive);
+  });
+})();
 
 
-/* ---------- 04 Contact form ---------- */
-var form = $("#contact-form");
-var fields = { name: $("#c-name"), reply: $("#c-reply"), msg: $("#c-msg") };
-Object.keys(fields).forEach(function (key) {
-  fields[key].addEventListener("input", function () { showError(fields[key], "ce-" + key, false); });
-});
+/* ==========================================================
+   EVENTS PAGE: booking cards and the booking pop-up
+   ========================================================== */
+(function () {
+  var portal = $("#booking");
+  if (!portal) return; /* not on the Events page */
 
-form.addEventListener("submit", function (e) {
-  e.preventDefault();
-  var firstBad = null;
+  var evCards = $$(".ev-card2");
+  var bkForm = $("#bk-form");
+  var bkDone = $("#bk-done");
+  var bkSteps = $$(".bk-steps li", portal);
+  var panes = $$(".pane", portal);
+  var bk = { ev: null, opener: null, step: 0, open: false };
+
+  /* if a photo file is missing, swap the broken image for the coloured panel */
+  $$("img.ev-photo").forEach(function (img) {
+    img.addEventListener("error", function () {
+      var panel = document.createElement("div");
+      panel.className = "ev-photo ev-photo-empty";
+      panel.setAttribute("aria-hidden", "true");
+      img.replaceWith(panel);
+    });
+  });
+
+  evCards.forEach(function (ev) {
+    ev.dataset.left = ev.dataset.spaces;
+    $("button", ev).addEventListener("click", function (e) { openBooking(ev, e.currentTarget); });
+  });
+
+  function setText(name, value) {
+    $$('[data-bk="' + name + '"]', portal).forEach(function (el) { el.textContent = value; });
+  }
+
+  function openBooking(ev, opener) {
+    bk.ev = ev;
+    bk.opener = opener;
+    bk.open = true;
+    portal.style.setProperty("--c", ev.style.getPropertyValue("--c"));
+    var date = $(".ev-date-text", ev).textContent;
+    var time = $(".ev-time", ev).textContent;
+    setText("cat", $(".tag", ev).textContent);
+    setText("title", $(".ev-title", ev).textContent);
+    setText("when", date + " · " + time + " · " + $(".ev-place", ev).textContent);
+    setText("date", date);
+    setText("time", time);
+
+    /* start with an empty form */
+    $("#bName").value = "";
+    $("#bEmail").value = "";
+    $("#bPeople").value = "1";
+    $("#bNotes").value = "";
+    $("#bOk").checked = false;
+    $$(".need input", portal).forEach(function (box) { box.checked = false; box.parentNode.classList.remove("on"); });
+    showError($("#bName"), "e-name", false);
+    showError($("#bEmail"), "e-email", false);
+    showError($("#bOk"), "e-ok", false);
+    bkForm.hidden = false;
+    bkDone.hidden = true;
+    setStep(0, 1);
+
+    portal.hidden = false;
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(function () { requestAnimationFrame(function () { portal.classList.add("open"); }); });
+    setTimeout(function () { $("#bName").focus(); }, still ? 30 : 650);
+  }
+
+  function closeBooking() {
+    if (!bk.open) return;
+    bk.open = false;
+    portal.classList.remove("open");
+    later(function () {
+      portal.hidden = true;
+      document.body.style.overflow = "";
+      if (bk.opener) bk.opener.focus();
+    }, 650);
+  }
+  $$("[data-close]", portal).forEach(function (btn) { btn.addEventListener("click", closeBooking); });
+
+  function setStep(step, dir) {
+    bk.step = step;
+    panes.forEach(function (pane, k) {
+      pane.hidden = k !== step;
+      pane.classList.remove("fwd", "back");
+    });
+    void panes[step].offsetWidth;
+    panes[step].classList.add(dir > 0 ? "fwd" : "back");
+    bkSteps.forEach(function (li, k) {
+      li.className = k < step ? "done" : k === step ? "now" : "";
+      $("span", li).textContent = k < step ? "✓" : k + 1;
+      if (k === step) li.setAttribute("aria-current", "step");
+      else li.removeAttribute("aria-current");
+    });
+    $("#bk-back").style.visibility = step ? "visible" : "hidden";
+    $("#bk-next-continue").hidden = step === 2;
+    $("#bk-next-confirm").hidden = step !== 2;
+  }
+
+  $$(".need input", portal).forEach(function (box) {
+    box.addEventListener("change", function () { box.parentNode.classList.toggle("on", box.checked); });
+  });
+  $("#bName").addEventListener("input", function () { showError(this, "e-name", false); });
+  $("#bEmail").addEventListener("input", function () { showError(this, "e-email", false); });
+  $("#bOk").addEventListener("change", function () { showError(this, "e-ok", false); });
+  $("#bk-back").addEventListener("click", function () { setStep(bk.step - 1, -1); });
+
+  $("#bk-next").addEventListener("click", function () {
+    var name = $("#bName"), email = $("#bEmail"), ok = $("#bOk");
+
+    if (bk.step === 0) {
+      var badName = name.value.trim().length < 2;
+      var badEmail = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      showError(name, "e-name", badName);
+      showError(email, "e-email", badEmail);
+      if (badName) { name.focus(); return; }
+      if (badEmail) { email.focus(); return; }
+    }
+
+    if (bk.step === 2) {
+      if (!ok.checked) { showError(ok, "e-ok", true); ok.focus(); return; }
+      var people = +$("#bPeople").value;
+      updatePlaces(bk.ev, Math.max(0, +bk.ev.dataset.left - people));
+      setText("email", email.value.trim());
+      setText("ref", "WB-" + Math.random().toString(36).slice(2, 8).toUpperCase());
+      bkForm.hidden = true;
+      bkDone.hidden = false;
+      setTimeout(function () { $("#bk-done-title").focus(); }, 60);
+      return;
+    }
+
+    if (bk.step === 1) {
+      var needs = $$(".need input:checked", portal).map(function (box) { return box.value; });
+      var notes = $("#bNotes").value.trim();
+      $('[data-sum="name"]').textContent = name.value;
+      $('[data-sum="email"]').textContent = email.value;
+      $('[data-sum="people"]').textContent = $("#bPeople").value;
+      $('[data-sum="needs"]').textContent = needs.join(", ") || $("#no-needs-text").textContent;
+      $('[data-sum="notes"]').textContent = notes || $("#no-needs-text").textContent;
+    }
+    setStep(bk.step + 1, 1);
+    setTimeout(function () {
+      var first = $(".pane:not([hidden]) input", portal);
+      if (first) first.focus();
+    }, 60);
+  });
+
+  function updatePlaces(ev, left) {
+    var line = $("[data-places]", ev);
+    ev.dataset.left = left;
+    line.textContent = left === 0 ? $("#ev-full-text").textContent : left + (left === 1 ? " place left" : " places left");
+    line.classList.toggle("few", left < 5);
+    $("button", ev).disabled = left === 0;
+  }
+
+  window.addEventListener("keydown", function (e) {
+    if (!bk.open) return;
+    if (e.key === "Escape") closeBooking();
+    else if (e.key === "Tab") trapTab(e, portal);
+  });
+})();
+
+
+/* ==========================================================
+   CONTACT PAGE: contact form
+   ========================================================== */
+(function () {
+  var form = $("#contact-form");
+  if (!form) return; /* not on the Contact page */
+
+  var fields = { name: $("#c-name"), reply: $("#c-reply"), msg: $("#c-msg") };
   Object.keys(fields).forEach(function (key) {
-    var bad = !fields[key].value.trim();
-    showError(fields[key], "ce-" + key, bad);
-    if (bad && !firstBad) firstBad = fields[key];
+    fields[key].addEventListener("input", function () { showError(fields[key], "ce-" + key, false); });
   });
-  if (firstBad) { firstBad.focus(); return; }
 
-  var orb = $(".send-orb", form);
-  orb.hidden = false;
-  setTimeout(function () { orb.hidden = true; }, 1200);
-  $("#contact-ok-name").textContent = fields.name.value.trim();
-  $("#contact-ok").hidden = false;
-  form.reset();
-});
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var firstBad = null;
+    Object.keys(fields).forEach(function (key) {
+      var bad = !fields[key].value.trim();
+      showError(fields[key], "ce-" + key, bad);
+      if (bad && !firstBad) firstBad = fields[key];
+    });
+    if (firstBad) { firstBad.focus(); return; }
 
-
-/* ---------- Escape and Tab inside pop-ups ---------- */
-window.addEventListener("keydown", function (e) {
-  var box = bk.open ? portal : openDive;
-  if (e.key === "Escape") {
-    if (bk.open) closeBooking();
-    else if (openDive) closeService(false);
-    else if (menuOpen) { setMenu(false); burger.focus(); }
-  } else if (e.key === "Tab" && box) {
-    trapTab(e, box);
-  }
-});
+    var orb = $(".send-orb", form);
+    orb.hidden = false;
+    setTimeout(function () { orb.hidden = true; }, 1200);
+    $("#contact-ok-name").textContent = fields.name.value.trim();
+    $("#contact-ok").hidden = false;
+    form.reset();
+  });
+})();
 
 })();
 
@@ -580,11 +555,16 @@ window.addEventListener("keydown", function (e) {
 (function () {
 "use strict";
 var welcome = document.getElementById("welcome");
-if (!welcome) return;
+if (!welcome) return; /* only the home page has a welcome screen */
 var root = document.documentElement;
 var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var left = false;
-root.classList.add("welcome-open");
+/* already seen it during this visit (the inline script in index.html decides): skip it */
+if (!root.classList.contains("welcome-open")) {
+  welcome.remove();
+  return;
+}
+try { sessionStorage.setItem("wbh-welcomed", "1"); } catch (e) {}
 function enter() {
   if (left) return;
   left = true;
@@ -597,8 +577,8 @@ function enter() {
     if (hero) hero.focus({ preventScroll: true });
   }, reduce ? 400 : 1100);
 }
-/* the welcome screen plays for 5 seconds, then the home page opens by itself */
-var timer = setTimeout(enter, 5000);
+/* the welcome screen plays for 3 seconds, then the home page opens by itself */
+var timer = setTimeout(enter, 3000);
 /* a click or key press skips straight to the home page */
 function skip() {
   clearTimeout(timer);
@@ -731,8 +711,9 @@ whenReady(function () {
       height = document.body.clientHeight,
       origHeight = height;
 
-  /* Dawn-to-dusk sky: the colours follow how far down the page you are.
-     Each stop: [scroll position, [top, middle, bottom colour], star strength, cloud strength] */
+  /* Dawn-to-night sky: each page has its own time of day, set by
+     <body data-sky="..."> in its HTML (0 = dawn ... 1 = night).
+     Each stop: [time of day, [top, middle, bottom colour], star strength, cloud strength] */
   var SKY = [
     [0.00, ["#8fa6d8", "#f2b6b0", "#fde3c0"], 0.55, 0.9],  /* dawn: front page */
     [0.25, ["#4f93c8", "#a9d3ea", "#e7f5f3"], 0.08, 1],    /* morning: services */
@@ -759,14 +740,8 @@ whenReady(function () {
       clouds: mix(A[3], B[3], t)
     };
   }
-  var skyTarget = 0;
-  function readScroll() {
-    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    skyTarget = Math.min(1, Math.max(0, window.scrollY / max));
-  }
-  readScroll();
+  var skyTarget = Math.min(1, Math.max(0, parseFloat(document.body.dataset.sky) || 0));
   var skyP = skyTarget, sky = skyAt(skyP);
-  window.addEventListener("scroll", readScroll, { passive: true });
   if (reduce) {
     /* no animation loop: redraw once whenever the page scrolls */
     window.addEventListener("scroll", function () { can.render(); }, { passive: true });
