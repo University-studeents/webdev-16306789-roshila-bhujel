@@ -4588,3 +4588,20 @@ a.nav-tab {
 .cal-controls {
   align-items: center;
 }
+
+/* ---- Service cards: the photo never gets squeezed out ----
+   With "Bigger text" on, the words need more room, so the cards grow taller
+   instead of the photo shrinking to nothing. */
+.svc-ring-body .svc-photo {
+  flex-shrink: 0;
+}
+html.big .svc-stage {
+  --cw: 230px;
+  --ch: 330px;
+}
+@media (max-width: 600px) {
+  html.big .svc-stage {
+    --cw: 190px;
+    --ch: 320px;
+  }
+}
