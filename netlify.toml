@@ -2,4 +2,3 @@
 # No build step is required.
 [build]
   publish = "."
-  command = ""

@@ -386,6 +386,123 @@ function showError(input, errorId, on) {
     $("button", ev).addEventListener("click", function (e) { openBooking(ev, e.currentTarget); });
   });
 
+  /* ---------- Calendar: pick a day to see its sessions ---------- */
+  var cal = $("#cal");
+  var calGrid = $(".cal-grid", cal);
+  var monthSelect = $("#cal-month");
+  var yearSelect = $("#cal-year");
+  var firstYear = +yearSelect.options[0].value;
+  var lastYear = +yearSelect.options[yearSelect.options.length - 1].value;
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+
+  function parseDate(s) { var p = s.split("-"); return new Date(+p[0], p[1] - 1, +p[2]); }
+  function isoOf(d) {
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  /* e.g. "Tuesday 22 December 2026" (written the same way as on the cards) */
+  function longDate(d) {
+    return d.toLocaleDateString("en-GB", { weekday: "long" }) + " " + d.getDate() + " " +
+      d.toLocaleDateString("en-GB", { month: "long" }) + " " + d.getFullYear();
+  }
+
+  /* each card shows its first date; it then repeats every 2 weeks until the calendar's end date */
+  var endDate = parseDate(cal.dataset.end);
+  var sessionsOn = {}; /* "2026-12-08": [cards on that day] */
+  var firstSession = null;
+  evCards.forEach(function (ev) {
+    ev.dataset.firstText = $(".ev-date-text", ev).textContent;
+    for (var d = parseDate(ev.dataset.date); d <= endDate; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 14)) {
+      (sessionsOn[isoOf(d)] = sessionsOn[isoOf(d)] || []).push(ev);
+      if (!firstSession || d < firstSession) firstSession = d;
+    }
+  });
+
+  /* open on this month if sessions are running now, otherwise on the month of the first session */
+  var startFrom = today >= firstSession && today <= endDate ? today : firstSession;
+  var view = { y: startFrom.getFullYear(), m: startFrom.getMonth() };
+  var selectedIso = null;
+
+  function drawCalendar() {
+    monthSelect.value = view.m;
+    yearSelect.value = view.y;
+    $("#cal-title").textContent = new Date(view.y, view.m, 1).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    $("#cal-prev").disabled = view.y === firstYear && view.m === 0;
+    $("#cal-next").disabled = view.y === lastYear && view.m === 11;
+
+    $$(".cal-day", calGrid).forEach(function (cell) { cell.remove(); });
+    var first = new Date(view.y, view.m, 1);
+    var lead = (first.getDay() + 6) % 7; /* weeks start on Monday */
+    var daysInMonth = new Date(view.y, view.m + 1, 0).getDate();
+    var cells = Math.ceil((lead + daysInMonth) / 7) * 7;
+
+    for (var i = 0; i < cells; i++) {
+      var d = new Date(view.y, view.m, 1 - lead + i);
+      var iso = isoOf(d);
+      var list = sessionsOn[iso] || [];
+      var cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "cal-day" +
+        (d.getMonth() !== view.m ? " cal-out" : "") +
+        (+d === +today ? " cal-today" : "") +
+        (list.length ? " cal-has" : "") +
+        (iso === selectedIso ? " is-selected" : "");
+      cell.setAttribute("aria-label", longDate(d) + ", " +
+        (list.length ? list.length + " session" + (list.length > 1 ? "s" : "") : "no sessions"));
+      if (iso === selectedIso) cell.setAttribute("aria-pressed", "true");
+      var dots = list.map(function (ev) {
+        return '<span class="cal-dot" style="--c: ' + ev.style.getPropertyValue("--c") + ';"></span>';
+      }).join("");
+      cell.innerHTML = '<span class="cal-num">' + d.getDate() + "</span>" +
+        (dots ? '<span class="cal-dots" aria-hidden="true">' + dots + "</span>" : "");
+      cell.addEventListener("click", selectDay.bind(null, d));
+      calGrid.appendChild(cell);
+    }
+  }
+
+  function selectDay(d) {
+    var iso = isoOf(d);
+    var list = sessionsOn[iso] || [];
+    selectedIso = iso;
+    if (d.getMonth() !== view.m || d.getFullYear() !== view.y) { view = { y: d.getFullYear(), m: d.getMonth() }; }
+    evCards.forEach(function (ev) {
+      var on = list.indexOf(ev) >= 0;
+      ev.hidden = !on;
+      /* show (and book) the exact date that was picked */
+      $(".ev-date-text", ev).textContent = on ? longDate(d) : ev.dataset.firstText;
+    });
+    $("#ev-filter-text").textContent = "Sessions on " + longDate(d) + ": " + list.length;
+    $("#ev-filter").hidden = false;
+    $("#ev-none").hidden = list.length > 0;
+    drawCalendar();
+  }
+
+  function showAll() {
+    selectedIso = null;
+    evCards.forEach(function (ev) {
+      ev.hidden = false;
+      $(".ev-date-text", ev).textContent = ev.dataset.firstText;
+    });
+    $("#ev-filter").hidden = true;
+    $("#ev-none").hidden = true;
+    drawCalendar();
+  }
+
+  function moveMonth(step) {
+    var d = new Date(view.y, view.m + step, 1);
+    if (d.getFullYear() < firstYear || d.getFullYear() > lastYear) return;
+    view = { y: d.getFullYear(), m: d.getMonth() };
+    drawCalendar();
+  }
+
+  $("#cal-prev").addEventListener("click", function () { moveMonth(-1); });
+  $("#cal-next").addEventListener("click", function () { moveMonth(1); });
+  monthSelect.addEventListener("change", function () { view.m = +monthSelect.value; drawCalendar(); });
+  yearSelect.addEventListener("change", function () { view.y = +yearSelect.value; drawCalendar(); });
+  $("#ev-show-all").addEventListener("click", showAll);
+
+  cal.hidden = false;
+  drawCalendar();
+
   function setText(name, value) {
     $$('[data-bk="' + name + '"]', portal).forEach(function (el) { el.textContent = value; });
   }

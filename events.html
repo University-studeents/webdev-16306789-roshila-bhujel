@@ -61,7 +61,55 @@
       <div class="world-inner">
         <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> 02 · Events &amp; workshops</p>
         <h2 id="h-ev" tabindex="-1">Gather <em>together</em></h2>
-        <p class="lead">Free sessions at the hub. Pick one that suits you and book your place in a minute.</p>
+        <p class="lead">Free sessions at the hub. Pick a day on the calendar, or browse all the sessions below, and book your place in a minute.</p>
+
+        <!-- ============ CALENDAR (sessions run every 2 weeks until early March) ============ -->
+        <div class="cal" id="cal" data-end="2027-03-04" hidden>
+          <div class="cal-head">
+            <h3 class="cal-title" id="cal-title" aria-live="polite">December 2026</h3>
+            <div class="cal-controls">
+              <button type="button" class="cal-btn" id="cal-prev">‹ Previous</button>
+              <label class="sr" for="cal-month">Month</label>
+              <select id="cal-month" class="cal-select">
+                <option value="0">January</option>
+                <option value="1">February</option>
+                <option value="2">March</option>
+                <option value="3">April</option>
+                <option value="4">May</option>
+                <option value="5">June</option>
+                <option value="6">July</option>
+                <option value="7">August</option>
+                <option value="8">September</option>
+                <option value="9">October</option>
+                <option value="10">November</option>
+                <option value="11">December</option>
+              </select>
+              <label class="sr" for="cal-year">Year</label>
+              <select id="cal-year" class="cal-select">
+                <option>2026</option>
+                <option>2027</option>
+              </select>
+              <button type="button" class="cal-btn" id="cal-next">Next ›</button>
+            </div>
+          </div>
+          <div class="cal-grid" role="grid" aria-labelledby="cal-title">
+            <div class="cal-dayname" role="columnheader">Mon</div>
+            <div class="cal-dayname" role="columnheader">Tue</div>
+            <div class="cal-dayname" role="columnheader">Wed</div>
+            <div class="cal-dayname" role="columnheader">Thu</div>
+            <div class="cal-dayname" role="columnheader">Fri</div>
+            <div class="cal-dayname" role="columnheader">Sat</div>
+            <div class="cal-dayname" role="columnheader">Sun</div>
+            <!-- the day squares are added here by script.js -->
+          </div>
+          <p class="cal-key"><span class="cal-dot" aria-hidden="true"></span> A coloured dot means there is a session that day. Click a day to see what's on.</p>
+        </div>
+
+        <div class="ev-filter" id="ev-filter" hidden>
+          <p><strong id="ev-filter-text"></strong></p>
+          <button type="button" class="cal-btn" id="ev-show-all">Show all sessions</button>
+        </div>
+        <p class="empty" id="ev-none" hidden>No sessions on this day. Pick a day with a coloured dot, or show all sessions.</p>
 
         <div class="ev-grid">
           <article class="ev-card2 pop" data-date="2026-12-06" data-spaces="8" style="--i: 0; --c: #3c6a8a;">
