@@ -148,22 +148,22 @@ if ("IntersectionObserver" in window) {
   worlds.forEach(function (w) { w.classList.add("entered"); });
 }
 
-/* All the pages live in index.html as sections. As you scroll, mark the
-   section you are in on the menus, and change the accent colour and sky. */
+/* All the pages live in index.html, but only one is shown at a time.
+   The menu links (#home, #services, #events, #stories, #contact) switch
+   between them, and the browser Back button works too. */
 var navTabs = $(".nav-tabs");
 var navSets = [$$(".nav-tab", navTabs), $$("a", mnav)];
-var navIds = navSets[0].map(function (a) { return a.getAttribute("href").slice(1); });
+var views = $$(".view");
+var viewNames = views.map(function (v) { return v.id.replace("view-", ""); });
 var current = -1;
-function whereAmI() {
-  var line = window.innerHeight * 0.4, here = worlds[0];
-  worlds.forEach(function (w) { if (w.getBoundingClientRect().top <= line) here = w; });
-  if (!here) return;
-  var k = navIds.indexOf(here.id);
-  if (k < 0) k = here.id === "about" ? 0 : current; /* "About" belongs to Home */
-  if (here.dataset.sky) document.body.dataset.sky = here.dataset.sky;
-  html.style.setProperty("--accent", here.dataset.accent);
-  if (k === current || k < 0) return;
-  current = k;
+
+function showPage(name, moveFocus) {
+  var k = viewNames.indexOf(name);
+  if (k < 0) return false;
+  views.forEach(function (v, n) { v.hidden = n !== k; });
+  var view = views[k], first = $("[data-world]", view);
+  document.body.dataset.sky = view.dataset.sky; /* each page has its own time of day */
+  if (first) html.style.setProperty("--accent", first.dataset.accent);
   navTabs.style.setProperty("--active", k);
   navSets.forEach(function (set) {
     set.forEach(function (a, n) {
@@ -171,10 +171,21 @@ function whereAmI() {
       else a.removeAttribute("aria-current");
     });
   });
+  document.title = (k ? navSets[0][k].textContent + " · " : "") + "WellBeingHub";
+  window.scrollTo(0, 0);
+  if (moveFocus && current !== k) {
+    var heading = $("h1, h2", view);
+    if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus({ preventScroll: true }); }
+  }
+  current = k;
+  if (typeof measure === "function") measure();
+  return true;
 }
-whereAmI();
-window.addEventListener("scroll", whereAmI, { passive: true });
-window.addEventListener("resize", whereAmI);
+function fromHash(moveFocus) {
+  if (!showPage(location.hash.slice(1), moveFocus) && current < 0) showPage("home", false);
+}
+fromHash(false);
+window.addEventListener("hashchange", function () { fromHash(true); });
 
 /* Progress bar along the top (how far down this page you are) */
 var bar = $("#progress-bar");
