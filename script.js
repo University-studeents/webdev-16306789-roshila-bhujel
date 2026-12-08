@@ -123,6 +123,10 @@ function setMenu(open) {
   if (open) later(function () { $("a", mnav).focus(); }, 350);
 }
 burger.addEventListener("click", function () { setMenu(!menuOpen); });
+/* every page is a section of this one page, so close the menu after picking one */
+$$("a", mnav).forEach(function (a) {
+  a.addEventListener("click", function () { if (menuOpen) setMenu(false); });
+});
 window.addEventListener("keydown", function (e) {
   if (e.key === "Escape" && menuOpen) { setMenu(false); burger.focus(); }
 });
@@ -143,6 +147,34 @@ if ("IntersectionObserver" in window) {
 } else {
   worlds.forEach(function (w) { w.classList.add("entered"); });
 }
+
+/* All the pages live in index.html as sections. As you scroll, mark the
+   section you are in on the menus, and change the accent colour and sky. */
+var navTabs = $(".nav-tabs");
+var navSets = [$$(".nav-tab", navTabs), $$("a", mnav)];
+var navIds = navSets[0].map(function (a) { return a.getAttribute("href").slice(1); });
+var current = -1;
+function whereAmI() {
+  var line = window.innerHeight * 0.4, here = worlds[0];
+  worlds.forEach(function (w) { if (w.getBoundingClientRect().top <= line) here = w; });
+  if (!here) return;
+  var k = navIds.indexOf(here.id);
+  if (k < 0) k = here.id === "about" ? 0 : current; /* "About" belongs to Home */
+  if (here.dataset.sky) document.body.dataset.sky = here.dataset.sky;
+  html.style.setProperty("--accent", here.dataset.accent);
+  if (k === current || k < 0) return;
+  current = k;
+  navTabs.style.setProperty("--active", k);
+  navSets.forEach(function (set) {
+    set.forEach(function (a, n) {
+      if (n === k) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  });
+}
+whereAmI();
+window.addEventListener("scroll", whereAmI, { passive: true });
+window.addEventListener("resize", whereAmI);
 
 /* Progress bar along the top (how far down this page you are) */
 var bar = $("#progress-bar");
@@ -245,10 +277,13 @@ function showError(input, errorId, on) {
     chip.addEventListener("click", function () { chooseTopic(chip); });
   });
 
-  /* services.html?topic=mental (from the cards on the home page) opens with that topic chosen */
-  var wanted = new URLSearchParams(window.location.search).get("topic");
-  var wantedChip = chips.filter(function (c) { return c.dataset.cat === wanted; })[0];
-  if (wantedChip) chooseTopic(wantedChip);
+  /* the Mind / Body / Family cards near the top jump down to Services with that topic chosen */
+  $$("[data-topic]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var chip = chips.filter(function (c) { return c.dataset.cat === link.dataset.topic; })[0];
+      if (chip) chooseTopic(chip);
+    });
+  });
 
   function turn(dir) {
     var n = shownCards.length;
@@ -829,7 +864,7 @@ whenReady(function () {
       origHeight = height;
 
   /* Dawn-to-night sky: each page has its own time of day, set by
-     <body data-sky="..."> in its HTML (0 = dawn ... 1 = night).
+     data-sky="..." on its section (copied to <body> while you are there) (0 = dawn ... 1 = night).
      Each stop: [time of day, [top, middle, bottom colour], star strength, cloud strength] */
   var SKY = [
     [0.00, ["#8fa6d8", "#f2b6b0", "#fde3c0"], 0.55, 0.9],  /* dawn: front page */
@@ -870,6 +905,7 @@ whenReady(function () {
     zIndex: 1,
     fixed: true,
     preRender: function (ctx, c) {
+      skyTarget = Math.min(1, Math.max(0, parseFloat(document.body.dataset.sky) || 0)); /* changes as you scroll */
       skyP += (skyTarget - skyP) * (reduce ? 1 : 0.06); /* glide gently to the new colours */
       sky = skyAt(skyP);
       var g = ctx.createLinearGradient(0, 0, 0, c.height);

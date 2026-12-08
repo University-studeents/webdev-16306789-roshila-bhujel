@@ -4605,3 +4605,8 @@ html.big .svc-stage {
     --ch: 320px;
   }
 }
+
+/* One-page site: menu links scroll to each section, clear of the fixed header */
+html { scroll-behavior: smooth; }
+html.still { scroll-behavior: auto; }
+[data-world] { scroll-margin-top: 5rem; }
