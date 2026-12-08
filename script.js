@@ -142,7 +142,9 @@ if ("IntersectionObserver" in window) {
     entries.forEach(function (en) {
       if (en.isIntersecting) { en.target.classList.add("entered"); enterWatch.unobserve(en.target); }
     });
-  }, { threshold: 0.12 });
+  /* fade a page in as soon as its top comes into view. (A percentage threshold
+     never fires on phones for very tall pages like Events, leaving them invisible.) */
+  }, { threshold: 0, rootMargin: "0px 0px -10% 0px" });
   worlds.forEach(function (w) { enterWatch.observe(w); });
 } else {
   worlds.forEach(function (w) { w.classList.add("entered"); });
@@ -178,14 +180,32 @@ function showPage(name, moveFocus) {
     if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus({ preventScroll: true }); }
   }
   current = k;
+  backBtn.hidden = k === 0; /* no Back button on the home page */
   if (typeof measure === "function") measure();
   return true;
 }
+
+/* Back button in the menu bar: returns to the page you were on before */
+var backBtn = $("#go-back");
+var trail = []; /* the pages you have moved through on this site, oldest first */
+backBtn.addEventListener("click", function () {
+  if (trail.length > 1) history.back(); /* same as the browser's Back button */
+  else location.hash = "#home";         /* opened straight on this page: go home */
+});
+
 function fromHash(moveFocus) {
   if (!showPage(location.hash.slice(1), moveFocus) && current < 0) showPage("home", false);
 }
 fromHash(false);
-window.addEventListener("hashchange", function () { fromHash(true); });
+trail.push(current);
+window.addEventListener("hashchange", function () {
+  var before = current;
+  fromHash(true);
+  if (current === before) return;
+  /* going back to the page before this one, or on to a new one? */
+  if (trail.length > 1 && trail[trail.length - 2] === current) trail.pop();
+  else trail.push(current);
+});
 
 /* Progress bar along the top (how far down this page you are) */
 var bar = $("#progress-bar");

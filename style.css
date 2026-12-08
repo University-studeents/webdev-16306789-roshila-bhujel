@@ -4608,3 +4608,56 @@ html.big .svc-stage {
 
 /* Only one page is shown at a time; the menu switches between them */
 .view[hidden] { display: none !important; }
+
+/* ---- Back button in the menu bar (hidden on the home page) ---- */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  white-space: nowrap;
+}
+.back-btn:hover {
+  background: color-mix(in srgb, var(--accent) 10%, #fff);
+}
+.back-btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---- Events on phones ---- */
+/* the booking pop-up can be taller than a phone screen: start it at the top
+   so the close button and title are never cut off, and let it scroll */
+.portal {
+  align-items: start;
+}
+.portal-panel {
+  margin-block: auto;
+}
+@media (max-width: 600px) {
+  .portal {
+    padding: 0.6rem;
+  }
+  .portal-panel {
+    border-radius: 22px;
+    padding-top: 3.6rem; /* room for the ✕ button above the heading */
+  }
+  /* calendar: month/year controls wrap neatly under the title */
+  .cal-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cal-controls {
+    justify-content: space-between;
+  }
+  .cal-day {
+    min-height: 44px;
+    padding: 0.25rem;
+  }
+  .cal-num {
+    font-size: 0.85rem;
+  }
+  /* no hover lift on touch screens */
+  .ev-card2:hover {
+    transform: none;
+  }
+}
